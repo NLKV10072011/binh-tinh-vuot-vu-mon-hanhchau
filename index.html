@@ -75,7 +75,8 @@
             background: var(--bg);
             color: var(--ink);
             line-height: 1.6;
-            min-height: 100vh
+            min-height: 100vh;
+            overflow-x: hidden
         }
 
         body::before {
@@ -87,13 +88,34 @@
             z-index: 30
         }
 
+        /* 5. Ambient Breathing Glow ở nền */
         body::after {
             content: "";
             position: fixed;
-            inset: 0;
+            inset: -12%;
             z-index: -1;
             pointer-events: none;
-            background: radial-gradient(40rem 28rem at 88% -6%, var(--ice), transparent 70%), radial-gradient(34rem 26rem at -6% 45%, color-mix(in srgb, var(--ice) 70%, transparent), transparent 70%)
+            background:
+                radial-gradient(42rem 30rem at 85% 6%, var(--ice), transparent 70%),
+                radial-gradient(36rem 28rem at 8% 52%, color-mix(in srgb, var(--ice) 75%, transparent), transparent 70%);
+            animation: ambientGlow 18s ease-in-out infinite alternate
+        }
+
+        @keyframes ambientGlow {
+            0% {
+                transform: translate3d(0, 0, 0) scale(1);
+                opacity: .85
+            }
+
+            50% {
+                transform: translate3d(-2.5%, 2%, 0) scale(1.06);
+                opacity: 1
+            }
+
+            100% {
+                transform: translate3d(2%, -2%, 0) scale(.98);
+                opacity: .9
+            }
         }
 
         header {
@@ -180,6 +202,23 @@
             max-width: 1040px;
             margin: 0 auto;
             padding: 2rem 1.25rem 4rem
+        }
+
+        /* 1. Page Transition mượt mà */
+        .page-enter {
+            animation: pageIn .42s var(--ease) both
+        }
+
+        @keyframes pageIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
         }
 
         h1 {
@@ -566,7 +605,7 @@
         }
 
         .btn:active {
-            transform: scale(.97)
+            transform: scale(.96)
         }
 
         .btn.ghost {
@@ -754,7 +793,8 @@
             accent-color: var(--blue);
             width: 1.1rem;
             height: 1.1rem;
-            padding: 0
+            padding: 0;
+            cursor: pointer
         }
 
         .bartrack {
@@ -769,9 +809,10 @@
             height: 100%;
             background: var(--blue);
             border-radius: 9px;
-            transition: width .6s var(--ease)
+            transition: width .8s var(--ease)
         }
 
+        /* 4. Phản hồi xúc giác cho đáp án trắc nghiệm */
         .opt {
             display: block;
             width: 100%;
@@ -784,17 +825,24 @@
             color: var(--ink);
             font: inherit;
             cursor: pointer;
-            transition: .25s var(--ease)
+            transition: transform .2s var(--ease), background .22s var(--ease), border-color .22s var(--ease), box-shadow .22s var(--ease)
         }
 
         .opt:hover {
-            background: var(--ice)
+            background: var(--ice);
+            transform: translateX(3px)
+        }
+
+        .opt:active,
+        .opt.tap {
+            transform: scale(.985)
         }
 
         .opt.sel {
             background: var(--blue);
             color: #fff;
-            border-color: var(--blue)
+            border-color: var(--blue);
+            box-shadow: 0 6px 18px color-mix(in srgb, var(--blue) 28%, transparent)
         }
 
         .zone {
@@ -809,11 +857,52 @@
             border-color: var(--o)
         }
 
+        /* 2. Sóng âm lan tỏa (Ripple Aura) cho vòng tròn Hít thở */
+        .breath-stage {
+            position: relative;
+            width: 240px;
+            height: 240px;
+            margin: 1.6rem auto;
+            display: grid;
+            place-items: center
+        }
+
+        .aura {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 2px solid color-mix(in srgb, var(--blue) 45%, transparent);
+            opacity: 0;
+            pointer-events: none
+        }
+
+        .breath-stage.active .aura {
+            animation: rippleAura 4s cubic-bezier(.15, .6, .35, 1) infinite
+        }
+
+        .breath-stage.active .aura.a2 {
+            animation-delay: 2s
+        }
+
+        @keyframes rippleAura {
+            0% {
+                transform: scale(.65);
+                opacity: .55
+            }
+
+            100% {
+                transform: scale(1.42);
+                opacity: 0
+            }
+        }
+
         .circle {
+            position: relative;
+            z-index: 2;
             width: 200px;
             height: 200px;
             border-radius: 50%;
-            margin: 2rem auto;
             display: grid;
             place-items: center;
             background: var(--ice);
@@ -822,17 +911,19 @@
             font-weight: 700;
             text-align: center;
             transform: scale(.6);
-            box-shadow: 0 0 0 18px color-mix(in srgb, var(--blue) 8%, transparent), 0 0 0 40px color-mix(in srgb, var(--blue) 4%, transparent)
+            box-shadow: 0 0 0 16px color-mix(in srgb, var(--blue) 8%, transparent), 0 0 0 34px color-mix(in srgb, var(--blue) 4%, transparent)
         }
 
+        /* Khung nhúng video YouTube tỉ lệ 16:9 */
         .yt-wrap {
             position: relative;
             width: 100%;
-            aspect-ratio: 16 / 9;
-            border-radius: 16px;
+            padding-top: 56.25%;
+            margin-top: .9rem;
+            border-radius: 18px;
             overflow: hidden;
-            background: #000;
-            margin-top: .8rem
+            background: var(--soft);
+            border: 1px solid var(--hair)
         }
 
         .yt-wrap iframe {
@@ -853,21 +944,51 @@
             margin: .6rem 0
         }
 
-        .q li {
+        /* 4. Gạch ngang chạy mượt & Thu gọn mượt khi xóa công việc */
+        .task-item {
             display: flex;
-            gap: .4rem;
+            gap: .45rem;
             align-items: center;
-            padding: .4rem 0;
-            border-bottom: 1px solid var(--hair)
+            padding: .45rem 0;
+            border-bottom: 1px solid var(--hair);
+            max-height: 80px;
+            overflow: hidden;
+            transition: max-height .32s var(--ease), opacity .28s var(--ease), padding .32s var(--ease), transform .28s var(--ease)
         }
 
-        .q li span {
-            flex: 1
+        .task-item.removing {
+            max-height: 0;
+            opacity: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            border-bottom-color: transparent;
+            transform: translateX(12px)
         }
 
-        .q .done {
-            text-decoration: line-through;
+        .task-text {
+            flex: 1;
+            position: relative;
+            display: inline-block;
+            transition: opacity .35s var(--ease), color .35s var(--ease)
+        }
+
+        .task-text::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 52%;
+            height: 1.6px;
+            width: 0%;
+            background: currentColor;
+            transition: width .38s var(--ease)
+        }
+
+        .task-text.done {
             opacity: .5
+        }
+
+        .task-text.done::after {
+            width: 100%
         }
 
         .q li button,
@@ -888,6 +1009,32 @@
         .empty {
             color: var(--mut2);
             font-size: .92rem
+        }
+
+        /* 3. Hạt lá xanh / đốm sáng khích lệ */
+        .leaf-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 70;
+            font-size: 1.15rem;
+            will-change: transform, opacity;
+            animation: floatLeaf var(--dur, 1.8s) cubic-bezier(.16, .84, .44, 1) forwards
+        }
+
+        @keyframes floatLeaf {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 12px, 0) scale(.5) rotate(0deg)
+            }
+
+            20% {
+                opacity: 1
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate3d(var(--dx, 0px), var(--dy, -140px), 0) scale(1.15) rotate(var(--rot, 160deg))
+            }
         }
 
         .toast {
@@ -947,6 +1094,12 @@
             color: var(--mut2);
             font-size: .8rem;
             padding: 2rem 1rem 3rem
+        }
+
+        .credit {
+            color: var(--mut);
+            font-weight: 500;
+            margin-bottom: .9rem
         }
 
         #print {
@@ -1057,16 +1210,15 @@
     </header>
     <main id="app"></main>
     <footer>
+        <p class="credit">Dự án thực hiện bởi <b>Trần Lê Hạnh Châu</b></p>
         <p>Website hỗ trợ giảm căng thẳng học đường, không thay thế tư vấn y tế chuyên sâu.</p><button class="btn ghost"
             id="wipe">Xóa dữ liệu cá nhân trên thiết bị này</button>
     </footer>
     <div id="print"></div>
     <script>
         const CONFIG = {
-            breathVideoId: "sE7kSAN5Fg0",
-            breathVideoUrl: "https://www.youtube.com/watch?v=sE7kSAN5Fg0",
-            musicVideoId: "9dCppZ65x8E",
-            musicVideoUrl: "https://www.youtube.com/watch?v=9dCppZ65x8E"
+            breathYoutubeId: "oI1lz3O1zYI", /* ID video YouTube hướng dẫn hít thở 4-4-4-4 */
+            musicYoutubeId: "kf8e3eyEebE"   /* ID video YouTube nhạc thư giãn giảm căng thẳng */
         };
         const GOOGLE_FORMS = {
             quiz: {
@@ -1137,6 +1289,43 @@
         function sndInit() { const e = $("#snd"); if (e) e.onchange = () => set("snd", e.checked) }
         let timers = []; const clearTimers = () => { timers.forEach(clearInterval); timers = [] };
 
+        /* 3. Hiệu ứng hạt lá xanh & đốm sáng khích lệ */
+        function burstLeaves(anchorEl) {
+            const icons = ["🌿", "🍃", "✨", "🌱", "💙"];
+            const rect = anchorEl ? anchorEl.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight * 0.6, width: 0, height: 0 };
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            for (let k = 0; k < 16; k++) {
+                const el = document.createElement("span");
+                el.className = "leaf-particle";
+                el.textContent = icons[k % icons.length];
+                const dx = (Math.random() - 0.5) * 220;
+                const dy = -90 - Math.random() * 140;
+                const rot = (Math.random() - 0.5) * 320;
+                const dur = 1.3 + Math.random() * 0.8;
+                el.style.left = (cx + (Math.random() - 0.5) * 30) + "px";
+                el.style.top = cy + "px";
+                el.style.setProperty("--dx", dx.toFixed(1) + "px");
+                el.style.setProperty("--dy", dy.toFixed(1) + "px");
+                el.style.setProperty("--rot", rot.toFixed(0) + "deg");
+                el.style.setProperty("--dur", dur.toFixed(2) + "s");
+                document.body.append(el);
+                setTimeout(() => el.remove(), dur * 1000 + 100);
+            }
+        }
+
+        /* 3. Hiệu ứng đếm số tăng dần */
+        function animateNumber(el, target, duration = 800) {
+            const start = performance.now();
+            function frame(now) {
+                const p = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - p, 3);
+                el.textContent = Math.round(target * eased);
+                if (p < 1) requestAnimationFrame(frame);
+            }
+            requestAnimationFrame(frame);
+        }
+
         /* ---------- TRANG CHỦ ---------- */
         const home = {
             html: () => `<section class="hero"><div class="hero-t"><p class="eyebrow">Dành cho sĩ tử lớp 9 · Kỳ thi vào lớp 10</p>
@@ -1169,10 +1358,11 @@
         const nhietke = {
             html: () => `<h1 class="fade">HÔM NAY TÂM TRÍ BẠN ĐANG Ở MỨC NÀO?</h1><p class="mut">Hoàn thành 10 câu trắc nghiệm nhanh dưới đây để nhận diện mức độ áp lực thi cử và nhận gợi ý điều chỉnh phù hợp.</p><div id="quiz" class="card"></div>`,
             init() {
-                let i = 0, a = Array(10).fill(0); const box = $("#quiz");
+                let i = 0, a = Array(10).fill(0), autoAdvance = true; const box = $("#quiz");
                 const last = get("quiz", null);
                 function res() {
                     const t = a.reduce((x, y) => x + y, 0);
+                    const pct = Math.max(0, Math.min(100, ((t - 10) / 30) * 100));
                     let z = t <= 17
                         ? ["VÙNG XANH – BÌNH TĨNH", "", "Bạn đang kiểm soát tâm lý khá tốt. Hãy duy trì nhịp độ ôn tập và ngủ đủ giấc."]
                         : t <= 28
@@ -1180,7 +1370,9 @@
                             : ["VÙNG CAM – ÁP LỰC CAO", "o", "Bạn có thể đang chịu nhiều áp lực. Hãy tạm dừng học, nghỉ ngơi và chia sẻ với người thân hoặc giáo viên tư vấn. Nếu bạn cần người lắng nghe, Tổng đài quốc gia bảo vệ trẻ em 111 hoạt động miễn phí."];
                     const ready = GOOGLE_FORMS.quiz.entries.length === 10 && GOOGLE_FORMS.quiz.entries.every(e => /^entry\.\d+$/.test(e));
                     box.className = "card zone " + z[1];
-                    box.innerHTML = `<div class="q-step"><p class="mut">Tổng điểm</p><h1>${t}/40</h1><h3>${z[0]}</h3><p>${z[2]}</p><div class="bartrack"><i style="width:${(t - 10) / 30 * 100}%"></i></div><p class="mut" style="font-size:.85rem">Đây là công cụ tự đánh giá tham khảo, không phải công cụ chẩn đoán tâm lý.</p>${ready ? '<p class="mut" id="qs-sync" style="font-size:.85rem">Đang chuyển kết quả khảo sát tới Google Forms…</p>' : ""}<button class="btn" id="again">Làm lại</button></div>`;
+                    box.innerHTML = `<div class="q-step"><p class="mut">Tổng điểm</p><h1><span id="q-score">0</span>/40</h1><h3>${z[0]}</h3><p>${z[2]}</p><div class="bartrack" style="margin:.9rem 0"><i id="q-bar" style="width:0%"></i></div><p class="mut" style="font-size:.85rem">Đây là công cụ tự đánh giá tham khảo, không phải công cụ chẩn đoán tâm lý.</p>${ready ? '<p class="mut" id="qs-sync" style="font-size:.85rem">Đang chuyển kết quả khảo sát tới Google Forms…</p>' : ""}<button class="btn" id="again" style="margin-top:.5rem">Làm lại</button></div>`;
+                    animateNumber($("#q-score"), t, 800);
+                    requestAnimationFrame(() => requestAnimationFrame(() => { const bar = $("#q-bar"); if (bar) bar.style.width = pct + "%"; }));
                     set("quiz", { t, d: today() });
                     $("#again").onclick = () => { i = 0; a.fill(0); show() };
                     if (ready) {
@@ -1194,8 +1386,16 @@
                 }
                 function show() {
                     box.className = "card";
-                    box.innerHTML = `<div class="q-step">${last && i == 0 ? `<p class="mut" style="font-size:.85rem">Lần gần nhất (${esc(last.d)}): ${last.t}/40</p>` : ""}<p class="mut">Câu ${i + 1}/10</p><div class="bartrack"><i style="width:${i / 10 * 100}%"></i></div><h3 style="margin-top:1rem">${QS[i]}</h3>${LB.map((l, k) => `<button class="opt ${a[i] == k + 1 ? "sel" : ""}" data-v="${k + 1}">${l}</button>`).join("")}<div class="row" style="margin-top:.8rem"><button class="btn ghost" id="pv" ${i == 0 ? "disabled" : ""}>← Quay lại</button><button class="btn" id="nx">${i == 9 ? "Hoàn thành" : "Tiếp →"}</button></div></div>`;
-                    box.querySelectorAll(".opt").forEach(b => b.onclick = () => { a[i] = +b.dataset.v; show() });
+                    box.innerHTML = `<div class="q-step">${last && i == 0 ? `<p class="mut" style="font-size:.85rem">Lần gần nhất (${esc(last.d)}): ${last.t}/40</p>` : ""}<div class="row" style="justify-content:space-between"><p class="mut">Câu ${i + 1}/10</p><label class="mut" style="font-size:.82rem;display:flex;align-items:center;gap:.35rem;cursor:pointer"><input type="checkbox" id="q-auto" ${autoAdvance ? "checked" : ""}> Tự chuyển câu</label></div><div class="bartrack"><i style="width:${i / 10 * 100}%"></i></div><h3 style="margin-top:1rem">${QS[i]}</h3>${LB.map((l, k) => `<button class="opt ${a[i] == k + 1 ? "sel" : ""}" data-v="${k + 1}">${l}</button>`).join("")}<div class="row" style="margin-top:.8rem"><button class="btn ghost" id="pv" ${i == 0 ? "disabled" : ""}>← Quay lại</button><button class="btn" id="nx">${i == 9 ? "Hoàn thành" : "Tiếp →"}</button></div></div>`;
+                    $("#q-auto").onchange = e => { autoAdvance = e.target.checked };
+                    box.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+                        a[i] = +b.dataset.v;
+                        box.querySelectorAll(".opt").forEach(x => x.classList.remove("sel", "tap"));
+                        b.classList.add("sel", "tap");
+                        if (autoAdvance) {
+                            setTimeout(() => { if (i == 9) res(); else { i++; show(); } }, 250);
+                        }
+                    });
                     $("#pv").onclick = () => { i--; show() };
                     $("#nx").onclick = () => { if (!a[i]) return toast("Hãy chọn một đáp án nhé."); if (i == 9) res(); else { i++; show() } }
                 }
@@ -1216,7 +1416,11 @@
 <h2>1. Hít thở vuông (4-4-4-4)</h2>
 <div class="card" style="text-align:center">
     <p class="mut">Hít vào 4s → Giữ 4s → Thở ra 4s → Nghỉ 4s. Lặp lại 4 vòng.</p>
-    <div class="circle" id="ci">Sẵn sàng</div>
+    <div class="breath-stage" id="bstage">
+        <span class="aura"></span>
+        <span class="aura a2"></span>
+        <div class="circle" id="ci">Sẵn sàng</div>
+    </div>
     <h3 id="bt">Nhấn Bắt đầu</h3>
     <p class="mut" id="bi"></p>
     <div class="row" style="justify-content:center">
@@ -1227,24 +1431,22 @@
     ${sndBox()}
 </div>
 
-<h2>2. Video hướng dẫn cách thở 4-4-4-4</h2>
+<h2>2. Video hướng dẫn nhịp thở 4-4-4-4</h2>
 <div class="card fade">
-    <h3>Tập Thở 4-4-4-4 Ổn Định Nhịp Tim, Giảm Căng Thẳng Cực Nhanh</h3>
-    <p class="mut">Xem video minh họa nhịp thở 4 giây hít vào – 4 giây giữ hơi – 4 giây thở ra – 4 giây nghỉ để tập đúng kỹ thuật.</p>
+    <h3>Thực hành hít thở vuông 4-4-4-4 cùng video (3 phút)</h3>
+    <p class="mut">Làm theo nhịp chuyển động trực quan trên màn hình: Hít vào 4 giây → Giữ hơi 4 giây → Thở ra 4 giây → Nghỉ 4 giây.</p>
     <div class="yt-wrap">
-        <iframe src="https://www.youtube.com/embed/${CONFIG.breathVideoId}" title="Hướng dẫn cách thở 4-4-4-4" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <iframe src="https://www.youtube-nocookie.com/embed/${CONFIG.breathYoutubeId}?rel=0" title="Hướng dẫn hít thở vuông 4-4-4-4" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
-    <p class="mut" style="font-size:.85rem;margin-top:.6rem">Không phát được? <a href="${CONFIG.breathVideoUrl}" target="_blank" rel="noopener">Mở trực tiếp trên YouTube</a></p>
 </div>
 
 <h2>3. Nhạc thư giãn giảm căng thẳng</h2>
 <div class="card fade">
-    <h3>Nhạc Thư Giãn Không Lời – Giảm Căng Thẳng &amp; Tập Trung Học Bài</h3>
-    <p class="mut">Âm thanh nhẹ nhàng giúp làm dịu tâm trí khi ôn thi hoặc trước giờ đi ngủ.</p>
+    <h3>Nhạc Piano Thư Giãn – Giảm Stress &amp; Tập Trung Học Bài</h3>
+    <p class="mut">Giai điệu piano nhẹ nhàng giúp hạ nhịp tim, xua tan căng thẳng và giữ sự tập trung khi ôn thi.</p>
     <div class="yt-wrap">
-        <iframe src="https://www.youtube.com/embed/${CONFIG.musicVideoId}" title="Nhạc thư giãn giảm căng thẳng" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <iframe src="https://www.youtube-nocookie.com/embed/${CONFIG.musicYoutubeId}?rel=0" title="Nhạc Piano thư giãn giảm căng thẳng" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>
-    <p class="mut" style="font-size:.85rem;margin-top:.6rem">Không phát được? <a href="${CONFIG.musicVideoUrl}" target="_blank" rel="noopener">Mở trực tiếp trên YouTube</a></p>
 </div>
 
 <h2>4. Gỡ rối suy nghĩ tiêu cực</h2>
@@ -1253,7 +1455,7 @@
                 sndInit();
                 const ph = ["Hít vào", "Giữ hơi thở nhẹ nhàng", "Thở ra từ từ", "Nghỉ nhịp"], sc = [1, 1, .6, .6];
                 let r = 0, p = 0, s = 4, run = false, fin = false;
-                const ci = $("#ci");
+                const ci = $("#ci"), stage = $("#bstage");
                 function setScale() { ci.style.transition = "transform 4s ease-in-out"; ci.style.transform = `scale(${sc[p]})` }
                 function tick() {
                     if (!run) return;
@@ -1266,12 +1468,14 @@
                             r++;
                             if (r == 4) {
                                 run = false; fin = true;
+                                stage.classList.remove("active");
                                 ci.style.transform = "scale(.6)";
                                 ci.style.transition = "transform 1s";
                                 $("#bt").textContent = "Hoàn thành 4 vòng 🌿";
                                 $("#bi").textContent = "Bạn đã làm rất tốt.";
                                 ci.textContent = "✓";
                                 $("#bs").textContent = "Bắt đầu";
+                                burstLeaves(ci);
                                 return
                             }
                         }
@@ -1283,9 +1487,9 @@
                     ci.textContent = s
                 }
                 timers.push(setInterval(tick, 1000));
-                $("#bs").onclick = () => { if (fin) { r = 0; p = 0; fin = false } if (!run && s == 4 && p == 0 && r == 0) setScale(); run = true; $("#bs").textContent = "Tiếp tục"; $("#bt").textContent = ph[p]; $("#bi").textContent = `Vòng ${r + 1}/4 · còn ${s} giây`; ci.textContent = s };
-                $("#bp").onclick = () => { run = false };
-                $("#br").onclick = () => { run = false; fin = false; r = 0; p = 0; s = 4; ci.style.transition = "transform .5s"; ci.style.transform = "scale(.6)"; ci.textContent = "Sẵn sàng"; $("#bt").textContent = "Nhấn Bắt đầu"; $("#bi").textContent = ""; $("#bs").textContent = "Bắt đầu" };
+                $("#bs").onclick = () => { if (fin) { r = 0; p = 0; fin = false } if (!run && s == 4 && p == 0 && r == 0) setScale(); run = true; stage.classList.add("active"); $("#bs").textContent = "Tiếp tục"; $("#bt").textContent = ph[p]; $("#bi").textContent = `Vòng ${r + 1}/4 · còn ${s} giây`; ci.textContent = s };
+                $("#bp").onclick = () => { run = false; stage.classList.remove("active") };
+                $("#br").onclick = () => { run = false; fin = false; stage.classList.remove("active"); r = 0; p = 0; s = 4; ci.style.transition = "transform .5s"; ci.style.transform = "scale(.6)"; ci.textContent = "Sẵn sàng"; $("#bt").textContent = "Nhấn Bắt đầu"; $("#bi").textContent = ""; $("#bs").textContent = "Bắt đầu" };
             }
         };
 
@@ -1298,7 +1502,7 @@
         ];
         const lotrinh = {
             html: () => `<h1 class="fade">CHIA NHỎ ÁP LỰC – ÔN THI HIỆU QUẢ.</h1>
-<h2>1. Pomodoro</h2><div class="card" style="text-align:center"><svg width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="pr" cx="100" cy="100" r="88" fill="none" stroke="var(--mint)" stroke-width="12" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="0" transform="rotate(-90 100 100)"/><text id="pt" x="100" y="106" text-anchor="middle" font-size="38" font-weight="700" fill="var(--ink)">25:00</text><text id="pm" x="100" y="135" text-anchor="middle" font-size="14" fill="var(--mut)">Học</text></svg>
+<h2>1. Pomodoro</h2><div class="card" style="text-align:center"><svg id="pom-svg" width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="pr" cx="100" cy="100" r="88" fill="none" stroke="var(--mint)" stroke-width="12" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="0" transform="rotate(-90 100 100)"/><text id="pt" x="100" y="106" text-anchor="middle" font-size="38" font-weight="700" fill="var(--ink)">25:00</text><text id="pm" x="100" y="135" text-anchor="middle" font-size="14" fill="var(--mut)">Học</text></svg>
 <div class="row" style="justify-content:center"><button class="btn" id="ps">Bắt đầu</button><button class="btn ghost" id="pp">Tạm dừng</button><button class="btn ghost" id="px">Đặt lại</button><button class="btn ghost" id="pw">Chuyển Học/Nghỉ</button></div>
 <div class="row" style="justify-content:center;margin-top:.6rem"><label>Học <input id="pa" type="number" min="1" max="90" style="width:70px"> phút</label><label>Nghỉ <input id="pb" type="number" min="1" max="30" style="width:70px"> phút</label></div>${sndBox()}<p>Phiên học hoàn thành hôm nay: <b id="pc">0</b> · Tổng cộng: <b id="pd">0</b></p></div>
 <h2>2. Ma trận ưu tiên 4 ô</h2><div class="card"><div class="row"><input id="ti" placeholder="Thêm công việc..." style="flex:1;min-width:180px"><select id="tq">${QD.map((q, i) => `<option value="${i}">Ô ${i + 1}: ${q[0]}</option>`).join("")}</select><button class="btn" id="ta">Thêm</button></div></div>
@@ -1311,7 +1515,7 @@
                 const tot = () => (st.mode == "w" ? st.a : st.b) * 60;
                 function pd() { const m = Math.floor(st.left / 60), s = st.left % 60; $("#pt").textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0"); $("#pm").textContent = st.mode == "w" ? "Đang học" : "Nghỉ ngơi"; $("#pr").style.strokeDashoffset = C * (1 - st.left / tot()); $("#pc").textContent = st.sess[today()] || 0; $("#pd").textContent = Object.values(st.sess).reduce((x, y) => x + y, 0); $("#pa").value = st.a; $("#pb").value = st.b; $("#ps").textContent = run ? "Đang chạy" : (st.left < tot() ? "Tiếp tục" : "Bắt đầu") }
                 function sw() { st.mode = st.mode == "w" ? "b" : "w"; st.left = tot(); run = false; set("pom", st); pd() }
-                timers.push(setInterval(() => { if (!run) return; const l = Math.max(0, Math.round((end - Date.now()) / 1000)); if (l != st.left) { st.left = l; pd() } if (l == 0) { beep(); if (st.mode == "w") { st.sess[today()] = (st.sess[today()] || 0) + 1; toast("Xong một phiên học! Nghỉ ngơi nhé 🌿") } else toast("Hết giờ nghỉ, vào học thôi!"); sw() } }, 500));
+                timers.push(setInterval(() => { if (!run) return; const l = Math.max(0, Math.round((end - Date.now()) / 1000)); if (l != st.left) { st.left = l; pd() } if (l == 0) { beep(); if (st.mode == "w") { st.sess[today()] = (st.sess[today()] || 0) + 1; burstLeaves($("#pom-svg")); toast("Xong một phiên học! Nghỉ ngơi nhé 🌿") } else toast("Hết giờ nghỉ, vào học thôi!"); sw() } }, 500));
                 $("#ps").onclick = () => { if (run) return; run = true; end = Date.now() + st.left * 1000 };
                 $("#pp").onclick = () => { run = false; set("pom", st); pd() };
                 $("#px").onclick = () => { run = false; st.left = tot(); pd() };
@@ -1321,8 +1525,24 @@
                 pd();
                 /* Ma trận */
                 let T = get("tasks", []); const sv = () => set("tasks", T);
-                function mx() { $("#mx").innerHTML = QD.map((q, i) => { const L = T.filter(t => t.q == i); return `<div class="card q"><h3>Ô ${i + 1}: ${q[0]}</h3><p class="mut" style="font-size:.8rem">VD: ${q[1]}</p><ul>${L.map(t => `<li data-id="${t.id}"><input type="checkbox" ${t.d ? "checked" : ""} data-a="c"><span class="${t.d ? "done" : ""}">${esc(t.t)}</span><button data-a="e" title="Sửa">✎</button><select data-a="m" title="Chuyển ô">${QD.map((_, k) => `<option value="${k}" ${k == i ? "selected" : ""}>Ô ${k + 1}</option>`).join("")}</select><button data-a="x" title="Xóa">✕</button></li>`).join("") || '<li class="empty">Chưa có công việc nào.</li>'}</ul></div>` }).join("") }
-                $("#mx").onclick = e => { const li = e.target.closest("li[data-id]"); if (!li) return; const t = T.find(x => x.id == li.dataset.id), a = e.target.dataset.a; if (a == "c") t.d = e.target.checked; else if (a == "x") { if (!confirm("Xóa công việc này?")) return; T = T.filter(x => x != t) } else if (a == "e") { const n = prompt("Sửa công việc:", t.t); if (n && n.trim()) t.t = n.trim().slice(0, 120); else return } else return; sv(); mx() };
+                function mx() { $("#mx").innerHTML = QD.map((q, i) => { const L = T.filter(t => t.q == i); return `<div class="card q"><h3>Ô ${i + 1}: ${q[0]}</h3><p class="mut" style="font-size:.8rem">VD: ${q[1]}</p><ul>${L.map(t => `<li class="task-item" data-id="${t.id}"><input type="checkbox" ${t.d ? "checked" : ""} data-a="c"><span class="task-text ${t.d ? "done" : ""}">${esc(t.t)}</span><button data-a="e" title="Sửa">✎</button><select data-a="m" title="Chuyển ô">${QD.map((_, k) => `<option value="${k}" ${k == i ? "selected" : ""}>Ô ${k + 1}</option>`).join("")}</select><button data-a="x" title="Xóa">✕</button></li>`).join("") || '<li class="empty">Chưa có công việc nào.</li>'}</ul></div>` }).join("") }
+                $("#mx").onclick = e => {
+                    const li = e.target.closest("li[data-id]"); if (!li) return;
+                    const t = T.find(x => x.id == li.dataset.id), a = e.target.dataset.a;
+                    if (a == "c") {
+                        t.d = e.target.checked;
+                        sv();
+                        const span = li.querySelector(".task-text");
+                        if (span) span.classList.toggle("done", t.d);
+                    } else if (a == "x") {
+                        if (!confirm("Xóa công việc này?")) return;
+                        li.classList.add("removing");
+                        setTimeout(() => { T = T.filter(x => x != t); sv(); mx(); }, 300);
+                    } else if (a == "e") {
+                        const n = prompt("Sửa công việc:", t.t);
+                        if (n && n.trim()) { t.t = n.trim().slice(0, 120); sv(); mx(); }
+                    }
+                };
                 $("#mx").onchange = e => { if (e.target.dataset.a != "m") return; const t = T.find(x => x.id == e.target.closest("li").dataset.id); t.q = +e.target.value; sv(); mx() };
                 $("#ta").onclick = () => { const v = $("#ti").value.trim(); if (!v) return toast("Hãy nhập tên công việc."); T.push({ id: uid(), t: v.slice(0, 120), q: +$("#tq").value, d: false }); $("#ti").value = ""; sv(); mx(); toast("Đã thêm công việc.") };
                 $("#ti").onkeydown = e => { if (e.key == "Enter") $("#ta").click() }; mx();
@@ -1335,11 +1555,33 @@
                     box.innerHTML = `<h3>Hôm nay là ngày thứ ${n}/90</h3><div class="bartrack"><i style="width:${D.days.length / 90 * 100}%"></i></div><p class="mut">Đã học ${D.days.length} ngày · Hoàn thành ${dn}/${D.goals.length} mục tiêu</p>
 <div class="row"><button class="btn" id="dd" ${has ? "disabled" : ""}>${has ? "Hôm nay đã đánh dấu ✓" : "Đánh dấu hôm nay đã học"}</button></div>
 <div class="row" style="margin-top:1rem"><input id="gi" placeholder="Thêm mục tiêu học tập..." style="flex:1;min-width:180px"><button class="btn" id="ga">Thêm</button></div>
-<ul style="list-style:none;padding:0">${D.goals.map(g => `<li data-id="${g.id}" style="display:flex;gap:.5rem;padding:.3rem 0;border-bottom:1px dashed var(--line)"><input type="checkbox" ${g.d ? "checked" : ""}><span style="flex:1" class="${g.d ? "done" : ""}">${esc(g.t)}</span><button class="btn ghost" style="padding:.1rem .6rem">✕</button></li>`).join("") || '<li class="empty">Chưa có mục tiêu nào.</li>'}</ul>
+<ul style="list-style:none;padding:0">${D.goals.map(g => `<li class="task-item" data-id="${g.id}" style="border-bottom:1px dashed var(--line)"><input type="checkbox" ${g.d ? "checked" : ""}><span class="task-text ${g.d ? "done" : ""}">${esc(g.t)}</span><button class="btn ghost" style="padding:.1rem .6rem">✕</button></li>`).join("") || '<li class="empty">Chưa có mục tiêu nào.</li>'}</ul>
 <div class="row"><button class="btn ghost" id="pr2">🖨️ In / lưu PDF Sổ theo dõi 90 ngày</button><button class="btn ghost" id="rs">Đặt lại lộ trình</button></div>`;
-                    $("#dd").onclick = () => { D.days.push(today()); sp(); tr(); toast("Đã ghi nhận ngày học hôm nay 🎉") };
+                    $("#dd").onclick = e => {
+                        burstLeaves(e.currentTarget);
+                        D.days.push(today());
+                        sp();
+                        tr();
+                        toast("Đã ghi nhận ngày học hôm nay 🎉");
+                    };
                     $("#ga").onclick = () => { const v = $("#gi").value.trim(); if (!v) return toast("Hãy nhập mục tiêu."); D.goals.push({ id: uid(), t: v.slice(0, 120), d: false }); sp(); tr() };
-                    box.querySelectorAll("li[data-id]").forEach(li => { const g = D.goals.find(x => x.id == li.dataset.id); li.querySelector("input").onchange = e => { g.d = e.target.checked; sp(); tr() }; li.querySelector("button").onclick = () => { if (confirm("Xóa mục tiêu này?")) { D.goals = D.goals.filter(x => x != g); sp(); tr() } } });
+                    box.querySelectorAll("li[data-id]").forEach(li => {
+                        const g = D.goals.find(x => x.id == li.dataset.id);
+                        li.querySelector("input").onchange = e => {
+                            g.d = e.target.checked;
+                            sp();
+                            const span = li.querySelector(".task-text");
+                            if (span) span.classList.toggle("done", g.d);
+                            const doneCount = D.goals.filter(x => x.d).length;
+                            const statP = box.querySelector("p.mut");
+                            if (statP) statP.textContent = `Đã học ${D.days.length} ngày · Hoàn thành ${doneCount}/${D.goals.length} mục tiêu`;
+                        };
+                        li.querySelector("button").onclick = () => {
+                            if (!confirm("Xóa mục tiêu này?")) return;
+                            li.classList.add("removing");
+                            setTimeout(() => { D.goals = D.goals.filter(x => x != g); sp(); tr(); }, 300);
+                        };
+                    });
                     $("#pr2").onclick = () => { $("#print").innerHTML = "<h2>SỔ THEO DÕI TIẾN BỘ 90 NGÀY – Bình Tĩnh Vượt Vũ Môn</h2><p>Họ tên: ................................ Mục tiêu lớn: ......................................</p>" + Array.from({ length: 90 }, (_, i) => `<div class="d">Ngày ${i + 1}<br>☐ Đã học<br>Ghi chú:<br>&nbsp;</div>`).join(""); try { window.print() } catch (e) { toast("Không mở được hộp thoại in.") } };
                     $("#rs").onclick = () => { if (confirm("Đặt lại toàn bộ lộ trình 90 ngày?")) { D = { start: null, goals: [], days: [] }; sp(); tr() } }
                 }
@@ -1396,7 +1638,11 @@
         function route() {
             clearTimers();
             const h = (location.hash || "#home").slice(1), p = PAGES[h] || home, k = PAGES[h] ? h : "home";
-            try { $("#app").innerHTML = p.html(); p.init && p.init() } catch (e) { $("#app").innerHTML = '<div class="card"><p>Có lỗi xảy ra. Hãy tải lại trang nhé.</p></div>' }
+            const app = $("#app");
+            app.classList.remove("page-enter");
+            void app.offsetWidth;
+            app.classList.add("page-enter");
+            try { app.innerHTML = p.html(); p.init && p.init() } catch (e) { app.innerHTML = '<div class="card"><p>Có lỗi xảy ra. Hãy tải lại trang nhé.</p></div>' }
             document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") == "#" + k));
             $("#nav").classList.remove("open");
             scrollTo(0, 0);
