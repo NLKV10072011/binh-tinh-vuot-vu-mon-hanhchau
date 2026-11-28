@@ -156,6 +156,21 @@ main{padding-bottom:7rem}footer{padding-bottom:7.5rem}
 .dock a.on{color:var(--blue);background:var(--glassb);box-shadow:var(--hi)}.dock a:active{transform:scale(.9)}}
 @media(max-width:600px){.form-card{padding:1.15rem;border-radius:24px}.card{padding:1.2rem;border-radius:26px}.circle{width:170px;height:170px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.jp{stroke-dashoffset:0}html{scroll-behavior:auto}}
+
+/* ===== minh họa SVG/CSS ===== */
+.ph{display:flex;align-items:center;justify-content:space-between;gap:1.2rem}.ph>:first-child{flex:1;min-width:0}
+.ph-art{flex:none;width:clamp(96px,18vw,180px);height:auto;filter:drop-shadow(0 16px 28px rgba(0,122,255,.22));animation:rise .9s .15s var(--ease) both,fl 6s 1s ease-in-out infinite}
+.merc{transform-box:fill-box;transform-origin:bottom;animation:mer 5s ease-in-out infinite}@keyframes mer{50%{transform:scaleY(.7)}}
+.stage{position:relative;display:grid;place-items:center;min-height:320px;overflow:hidden}
+.stage .circle{position:relative;z-index:1;margin:1.5rem auto}
+.halos i{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid color-mix(in srgb,var(--blue) 28%,transparent);background:radial-gradient(circle,transparent 60%,color-mix(in srgb,var(--cyan) 12%,transparent));transform:translate(-50%,-50%);animation:halo 6s ease-in-out infinite}
+.halos i:nth-child(1){width:250px;height:250px}.halos i:nth-child(2){width:310px;height:310px;animation-delay:-2s}.halos i:nth-child(3){width:370px;height:370px;animation-delay:-4s}
+@keyframes halo{50%{transform:translate(-50%,-50%) scale(1.06);opacity:.5}}
+.orbit{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;animation:sp 50s linear infinite}
+.orbit b{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan);opacity:.8}
+.orbit b:nth-child(1){left:50%;top:-4px}.orbit b:nth-child(2){right:20px;bottom:40px;background:var(--blue)}.orbit b:nth-child(3){left:14px;bottom:70px}
+@media(max-width:600px){.ph-art{width:84px}.halos i:nth-child(3){display:none}}
+@media(prefers-reduced-motion:reduce){.merc,.halos i,.orbit{animation:none!important}}
 @media print{body>*:not(#print){display:none!important}body::before,body::after{display:none}#print{display:block;color:#000;background:#fff}#print .d{display:inline-block;width:11.5%;border:1px solid #000;margin:2px;padding:4px;font-size:11px}}
 </style>
 </head>
@@ -260,12 +275,25 @@ let timers = []; const clearTimers = () => { timers.forEach(clearInterval); time
     }, 5000);
 })();
 
+const ART={hero:`<svg viewBox="0 0 400 400" role="img" aria-label="Chú cá chép vượt cổng Vũ Môn"><defs><linearGradient id="hb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:#8DE4F5"/><stop offset="1" style="stop-color:#007AFF"/></linearGradient><radialGradient id="hs" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".45" style="stop-color:var(--cyan)"/><stop offset="1" style="stop-color:var(--blue)"/></radialGradient></defs>
+<g fill="none" stroke="var(--blue)"><circle class="rg" cx="200" cy="200" r="170" stroke-opacity=".1"/><circle class="rg rg2" cx="200" cy="200" r="130" stroke-opacity=".16"/><circle class="rg rg3" cx="200" cy="200" r="90" stroke-opacity=".24" fill="var(--ice)"/><path class="jp" pathLength="1" d="M60 330C110 330 140 260 200 240S300 170 322 110" stroke-width="3.5" stroke-linecap="round" stroke-dasharray=".02 .03" style="stroke-dasharray:1"/></g>
+<circle cx="200" cy="230" r="66" fill="url(#hs)" opacity=".92"/><ellipse cx="178" cy="204" rx="20" ry="11" fill="#fff" opacity=".55" transform="rotate(-30 178 204)"/>
+<rect x="116" y="152" width="18" height="136" rx="9" fill="var(--glass)" stroke="var(--blue)" stroke-opacity=".35" stroke-width="1.5"/><rect x="266" y="152" width="18" height="136" rx="9" fill="var(--glass)" stroke="var(--blue)" stroke-opacity=".35" stroke-width="1.5"/><rect x="98" y="128" width="204" height="28" rx="14" fill="var(--glass)" stroke="var(--blue)" stroke-opacity=".35" stroke-width="1.5"/><rect x="112" y="134" width="176" height="6" rx="3" fill="#fff" opacity=".55"/>
+<g class="dot"><g transform="translate(300 96) rotate(-38)"><path d="M0 0C12-14 32-14 44 0C32 14 12 14 0 0Z" fill="url(#hb)"/><path d="M42 0L58-12V12Z" fill="url(#hb)"/><circle cx="12" cy="-3" r="2.2" fill="#fff"/></g></g>
+<path d="M30 372q40-18 80 0t80 0 80 0 80 0" fill="none" stroke="var(--cyan)" stroke-width="3" stroke-linecap="round" opacity=".5"/><circle class="dot" cx="64" cy="120" r="6" fill="var(--cyan)" opacity=".6"/><circle class="dot" cx="352" cy="250" r="8" fill="var(--blue)" opacity=".35" style="animation-delay:-2s"/><circle class="dot" cx="96" cy="250" r="4" fill="var(--blue)" opacity=".5" style="animation-delay:-3s"/></svg>`,thermo:`<svg class="ph-art" viewBox="0 0 160 200" aria-hidden="true"><defs><linearGradient id="tm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:#8DE4F5"/><stop offset="1" style="stop-color:#007AFF"/></linearGradient></defs>
+<rect x="60" y="12" width="40" height="140" rx="20" fill="var(--glass)" stroke="var(--glassb)" stroke-width="1.5"/><circle cx="80" cy="158" r="32" fill="var(--glass)" stroke="var(--glassb)" stroke-width="1.5"/><circle cx="80" cy="158" r="21" fill="url(#tm)"/><rect class="merc" x="73" y="62" width="14" height="96" rx="7" fill="url(#tm)"/><rect x="66" y="24" width="5" height="96" rx="2.5" fill="#fff" opacity=".7"/>
+<rect x="112" y="28" width="34" height="14" rx="7" fill="#FF7A1A"/><rect x="112" y="54" width="34" height="14" rx="7" fill="#FFB300"/><rect x="112" y="80" width="34" height="14" rx="7" fill="#34C759"/><path d="M104 36h4M104 62h4M104 88h4" stroke="var(--mut2)" stroke-width="2" stroke-linecap="round"/></svg>`,road:`<svg class="ph-art" viewBox="0 0 200 160" aria-hidden="true"><defs><linearGradient id="rd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:#8DE4F5"/><stop offset="1" style="stop-color:#007AFF"/></linearGradient></defs>
+<rect x="8" y="108" width="54" height="44" rx="14" fill="var(--glass)" stroke="var(--glassb)" stroke-width="1.5"/><rect x="73" y="76" width="54" height="76" rx="14" fill="var(--glass)" stroke="var(--glassb)" stroke-width="1.5"/><rect x="138" y="42" width="54" height="110" rx="14" fill="url(#rd)" opacity=".9"/>
+<g font-family="inherit" font-size="17" font-weight="700" text-anchor="middle"><text x="35" y="136" fill="var(--blue)">30</text><text x="100" y="120" fill="var(--blue)">60</text><text x="165" y="104" fill="#fff">90</text></g>
+<path d="M30 98Q50 62 100 66T166 30" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round"/><path d="M166 40V12" stroke="var(--navy)" stroke-width="3" stroke-linecap="round"/><path d="M168 12l22 8-22 8z" fill="var(--blue)"/></svg>`,chat:`<svg class="ph-art" viewBox="0 0 200 150" aria-hidden="true"><defs><linearGradient id="cb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:#5AC8FA"/><stop offset="1" style="stop-color:#007AFF"/></linearGradient></defs>
+<path d="M30 84l-8 22 28-14z" fill="var(--glass)" stroke="var(--glassb)" stroke-width="1.5"/><rect x="12" y="16" width="112" height="70" rx="26" fill="var(--glass)" stroke="var(--glassb)" stroke-width="1.5"/><g fill="var(--blue)" opacity=".55"><circle cx="48" cy="51" r="5"/><circle cx="68" cy="51" r="5"/><circle cx="88" cy="51" r="5"/></g>
+<path d="M170 128l6 18-24-12z" fill="url(#cb)"/><rect x="76" y="64" width="112" height="68" rx="26" fill="url(#cb)"/><rect x="92" y="72" width="70" height="6" rx="3" fill="#fff" opacity=".45"/><path d="M132 118C114 105 114 90 124 90C129 90 132 93 132 96C132 93 135 90 140 90C150 90 150 105 132 118Z" fill="#fff"/></svg>`};
 const home = {
     html: () => `<section class="hero"><div class="hero-t"><p class="eyebrow">Dành cho sĩ tử lớp 9 · Kỳ thi vào lớp 10</p>
 <h1 class="display">BÌNH TĨNH<br>VƯỢT <span>VŨ MÔN</span></h1>
 <p class="lead">Không gian hỗ trợ tâm lý &amp; đồng hành cùng sĩ tử lớp 9 chinh phục kỳ thi vào lớp 10.</p>
 <div class="row"><a class="btn big" href="#nhiet-ke">Đo cảm xúc ngay</a><a class="btn ghost big" href="#cap-cuu">Hít thở 3 phút</a></div></div>
-<div class="hero-v" aria-hidden="true"><svg viewBox="0 0 400 400"><g fill="none" stroke="var(--blue)"><circle class="rg" cx="200" cy="200" r="170" stroke-opacity=".1"/><circle class="rg rg2" cx="200" cy="200" r="130" stroke-opacity=".16"/><circle class="rg rg3" cx="200" cy="200" r="90" stroke-opacity=".24" fill="var(--ice)"/><path class="jp" pathLength="1" d="M70 300C120 300 150 235 200 230S290 150 330 100" stroke-width="3.5" stroke-linecap="round"/></g><circle cx="70" cy="300" r="6" fill="var(--navy)"/><g class="dot"><circle cx="330" cy="100" r="22" fill="var(--blue)" fill-opacity=".15"/><circle cx="330" cy="100" r="10" fill="var(--blue)"/></g></svg></div></section>
+<div class="hero-v" aria-hidden="true">${ART.hero}</div></section>
 <p class="greet fade">Kỳ thi chuyển cấp có thể khiến bạn lo âu, mất ngủ hay áp lực trước kỳ vọng. Hãy hít thở sâu, bạn không hề đơn độc. Chọn một trạm dừng bên dưới để chăm sóc cảm xúc ngay bây giờ.</p>
 <div class="bento">
 <a class="tile a fade" href="#nhiet-ke"><span class="n">01</span><h3>Nhiệt kế cảm xúc</h3><p>Khảo sát 12 câu chuẩn hóa: nhận diện biểu hiện, nguyên nhân &amp; mức độ căng thẳng.</p><div class="gauge"><span class="g1">Vùng xanh<small>10–17</small></span><span class="g2">Vùng vàng<small>18–28</small></span><span class="g3">Vùng cam<small>29–40</small></span></div><span class="go">Bắt đầu ›</span></a>
@@ -291,11 +319,12 @@ const Q11_OPTS = ["Lướt mạng xã hội", "Ngủ", "Tâm sự với bạn b�
 const Q12_OPTS = ["Có", "Không", "Phân vân"];
 
 const nhietke = {
-    html: () => `<h1 class="fade">HÔM NAY TÂM TRÍ BẠN ĐANG Ở MỨC NÀO?</h1><p class="mut">Hoàn thành phiếu khảo sát 12 câu dưới đây để đo mức độ căng thẳng, xác định nguyên nhân áp lực và nhận gợi ý điều chỉnh phù hợp.</p><div id="quiz" class="card"></div>`,
+    html: () => `<div class="ph"><div><h1 class="fade">HÔM NAY TÂM TRÍ BẠN ĐANG Ở MỨC NÀO?</h1><p class="mut">Hoàn thành phiếu khảo sát 12 câu dưới đây để đo mức độ căng thẳng, xác định nguyên nhân áp lực và nhận gợi ý điều chỉnh phù hợp.</p></div>${ART.thermo}</div><div id="quiz" class="card"></div>`,
     init() {
         let step = 0, a = Array(10).fill(0), q11 = [], q12 = "";
-        let meta = get("quiz_meta", { code: "", group: "Khách tự do", phase: "Khảo sát ban đầu (Tuần 1)" });
-        const box = $("#quiz");
+        let meta = get("quiz_meta", { code: "", group: "Tự do", phase: "Khảo sát ban đầu (Pre-test)" });
+        const MG={"Khách tự do":"Tự do"},MP={"Khảo sát ban đầu (Tuần 1)":"Khảo sát ban đầu (Pre-test)","Đánh giá sau 4 tuần (Tuần 8)":"Sau 4 tuần (Post-test)"};meta.group=MG[meta.group]||meta.group;meta.phase=MP[meta.phase]||meta.phase;
+                const box = $("#quiz");
         let hist = get("quiz_history", []);
         const oldSingle = get("quiz", null);
         if (oldSingle && hist.length === 0) { hist = [{ d: oldSingle.d, t: oldSingle.t, partA: "-", partB: "-", phase: "Lần đo trước" }]; set("quiz_history", hist) }
@@ -339,7 +368,7 @@ ${ready ? '<p class="mut" id="qs-sync" style="font-size:.85rem">Đang chuyển k
                 const ex = GOOGLE_FORMS.quiz.extra || {};
                 if (ex.studentCode && meta.code) payload[ex.studentCode] = meta.code;
                 if (ex.group && meta.group) payload[ex.group] = meta.group;
-                if (ex.phase && meta.phase) payload[ex.phase] = meta.phase;
+                if (ex.phase && meta.phase && meta.phase !== "Tự kiểm tra định kỳ") payload[ex.phase] = meta.phase;
                 if (ex.q11 && q11.length) payload[ex.q11] = q11;
                 if (ex.q12 && q12) payload[ex.q12] = q12;
                 submitToGoogleForm(GOOGLE_FORMS.quiz.action, payload).then(() => { const el = $("#qs-sync"); if (el) el.textContent = "Đã chuyển câu trả lời khảo sát tới Google Forms thành công ✓" });
@@ -349,8 +378,8 @@ ${ready ? '<p class="mut" id="qs-sync" style="font-size:.85rem">Đang chuyển k
             box.className = "card";
             const metaHtml = step === 0 ? `<div class="meta-grid">
 <label>Mã học sinh / Biệt danh (tùy chọn)<input id="m-code" placeholder="VD: 9A1_05" value="${esc(meta.code)}"></label>
-<label>Nhóm tham gia khảo sát<select id="m-group"><option ${meta.group === "Khách tự do" ? "selected" : ""}>Khách tự do</option><option ${meta.group === "Nhóm thực nghiệm" ? "selected" : ""}>Nhóm thực nghiệm</option><option ${meta.group === "Nhóm đối chứng" ? "selected" : ""}>Nhóm đối chứng</option></select></label>
-<label>Thời điểm đo lường<select id="m-phase"><option ${meta.phase === "Khảo sát ban đầu (Tuần 1)" ? "selected" : ""}>Khảo sát ban đầu (Tuần 1)</option><option ${meta.phase === "Đánh giá sau 4 tuần (Tuần 8)" ? "selected" : ""}>Đánh giá sau 4 tuần (Tuần 8)</option><option ${meta.phase === "Tự kiểm tra định kỳ" ? "selected" : ""}>Tự kiểm tra định kỳ</option></select></label></div>` : "";
+<label>Nhóm tham gia khảo sát<select id="m-group"><option ${meta.group === "Tự do" ? "selected" : ""}>Tự do</option><option ${meta.group === "Nhóm thực nghiệm" ? "selected" : ""}>Nhóm thực nghiệm</option><option ${meta.group === "Nhóm đối chứng" ? "selected" : ""}>Nhóm đối chứng</option></select></label>
+<label>Thời điểm đo lường<select id="m-phase"><option ${meta.phase === "Khảo sát ban đầu (Pre-test)" ? "selected" : ""}>Khảo sát ban đầu (Pre-test)</option><option ${meta.phase === "Sau 4 tuần (Post-test)" ? "selected" : ""}>Sau 4 tuần (Post-test)</option><option ${meta.phase === "Tự kiểm tra định kỳ" ? "selected" : ""}>Tự kiểm tra định kỳ</option></select></label></div>` : "";
             if (step < 10) {
                 const partLabel = step < 5 ? "Phần A: Biểu hiện của áp lực thi cử" : "Phần B: Nguyên nhân gây áp lực";
                 box.innerHTML = `<div class="q-step">${metaHtml}
@@ -398,7 +427,7 @@ const capcuu = {
     html: () => `<h1 class="fade">TẠM DỪNG 3 PHÚT – LẤY LẠI BÌNH TĨNH.</h1>
 <h2>1. Hít thở vuông (4-4-4-4)</h2>
 <div class="card" style="text-align:center"><p class="mut">Hít vào 4s → Giữ 4s → Thở ra 4s → Nghỉ 4s. Lặp lại 4 vòng.</p>
-<div class="circle" id="ci">Sẵn sàng</div><h3 id="bt">Nhấn Bắt đầu</h3><p class="mut" id="bi"></p>
+<div class="stage"><div class="halos"><i></i><i></i><i></i></div><div class="orbit"><b></b><b></b><b></b></div><div class="circle" id="ci">Sẵn sàng</div></div><h3 id="bt">Nhấn Bắt đầu</h3><p class="mut" id="bi"></p>
 <div class="row" style="justify-content:center"><button class="btn" id="bs">Bắt đầu</button><button class="btn ghost" id="bp">Tạm dừng</button><button class="btn ghost" id="br">Đặt lại</button></div>${sndBox()}</div>
 <h2>2. Video hướng dẫn cách thở 4-4-4-4</h2>
 <div class="card fade"><h3>Tập Thở 4-4-4-4 Ổn Định Nhịp Tim, Giảm Căng Thẳng Cực Nhanh</h3>
@@ -459,7 +488,7 @@ const TIPS = [
     ["Bảo vệ giấc ngủ & thị lực", "Chỉ dùng ứng dụng hỗ trợ 10–15 phút/ngày; tắt màn hình trước khi ngủ 30 phút để ngủ sâu giấc."]
 ];
 const lotrinh = {
-    html: () => `<h1 class="fade">CHIA NHỎ ÁP LỰC – ÔN THI HIỆU QUẢ.</h1>
+    html: () => `<div class="ph"><h1 class="fade">CHIA NHỎ ÁP LỰC – ÔN THI HIỆU QUẢ.</h1>${ART.road}</div>
 <h2>1. Pomodoro &amp; Quản lý thời gian màn hình</h2>
 <div class="card" style="text-align:center"><p class="mut" style="font-size:.88rem">Thời gian dùng web hôm nay: <b id="st-display">0 phút / 15 phút khuyến nghị</b></p>
 <svg width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="pr" cx="100" cy="100" r="88" fill="none" stroke="var(--mint)" stroke-width="12" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="0" transform="rotate(-90 100 100)"/><text id="pt" x="100" y="106" text-anchor="middle" font-size="38" font-weight="700" fill="var(--ink)">25:00</text><text id="pm" x="100" y="135" text-anchor="middle" font-size="14" fill="var(--mut)">Học</text></svg>
@@ -520,7 +549,7 @@ const MAU = [
     ["Khi cần sự động viên", "Càng gần ngày thi con càng hồi hộp. Bố mẹ chỉ cần ở bên động viên là con có thêm nhiều động lực rồi ạ."]
 ];
 const ketnoi = {
-    html: () => `<h1 class="fade">CHIA SẺ ĐỂ NHẸ LÒNG HƠN.</h1><h2>Mẫu câu mở lời với bố mẹ</h2><div class="grid">${MAU.map((m, i) => `<div class="card fade"><h3>Mẫu ${i + 1} – ${m[0]}</h3><p>“${m[1]}”</p><button class="btn" data-c="${i}">Sao chép</button></div>`).join("")}</div>
+    html: () => `<div class="ph"><h1 class="fade">CHIA SẺ ĐỂ NHẸ LÒNG HƠN.</h1>${ART.chat}</div><h2>Mẫu câu mở lời với bố mẹ</h2><div class="grid">${MAU.map((m, i) => `<div class="card fade"><h3>Mẫu ${i + 1} – ${m[0]}</h3><p>“${m[1]}”</p><button class="btn" data-c="${i}">Sao chép</button></div>`).join("")}</div>
 <h2>Hộp thư tâm sự ẩn danh</h2>
 <div class="form-card fade"><div class="form-head"><div class="form-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><h3>Hộp thư tâm sự ẩn danh</h3><p class="mut">Một không gian an toàn để bạn chia sẻ những suy nghĩ, áp lực và điều khó nói thành lời.</p><p class="form-guide">Bảo mật tuyệt đối: Nội dung không lưu lại trên trình duyệt và không thu thập tên hay email cá nhân.</p></div></div>
 <div class="form-field"><label class="form-label" for="cf-msg">Điều bạn muốn chia sẻ</label><textarea id="cf-msg" maxlength="2000" placeholder="Hôm nay bạn đang thấy áp lực hoặc muốn tâm sự điều gì?"></textarea></div>
