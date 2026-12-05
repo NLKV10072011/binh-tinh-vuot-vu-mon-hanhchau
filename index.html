@@ -2224,6 +2224,593 @@
                 font-size: 11px;
             }
         }
+
+        /* ===== Hidden Developer Signature Easter Egg ===== */
+        .ft-title {
+            margin: 0 0 .35rem;
+            font-weight: 700;
+            font-size: .88rem;
+            letter-spacing: .04em;
+            color: var(--ink);
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .vsig-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 90;
+            display: grid;
+            place-items: center;
+            padding: max(16px, env(safe-area-inset-top, 16px)) 16px max(16px, env(safe-area-inset-bottom, 16px));
+            background: rgba(11, 18, 32, .38);
+            -webkit-backdrop-filter: blur(14px) saturate(140%);
+            backdrop-filter: blur(14px) saturate(140%);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity .38s var(--ease), visibility .38s;
+        }
+
+        .vsig-backdrop.open {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+        .vsig-card {
+            position: relative;
+            width: min(92vw, 430px);
+            padding: clamp(1.5rem, 4vw, 2.2rem);
+            border-radius: 32px;
+            text-align: center;
+            overflow: hidden;
+            background: linear-gradient(155deg, rgba(255, 255, 255, .76), rgba(234, 244, 255, .58));
+            -webkit-backdrop-filter: blur(28px) saturate(190%);
+            backdrop-filter: blur(28px) saturate(190%);
+            border: 1px solid rgba(255, 255, 255, .82);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, .95),
+                inset 0 -1px 0 rgba(90, 200, 250, .25),
+                0 28px 72px rgba(0, 90, 200, .24),
+                0 0 42px rgba(90, 200, 250, .22);
+            color: #1D1D1F;
+            transform: scale(.9) translateY(14px);
+            opacity: 0;
+            transition: transform .48s var(--spring), opacity .35s var(--ease);
+        }
+
+        .vsig-backdrop.open .vsig-card {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        .vsig-card::before {
+            content: "";
+            position: absolute;
+            top: -45%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 140%;
+            height: 75%;
+            background: radial-gradient(circle, rgba(90, 200, 250, .32) 0%, rgba(0, 122, 255, .1) 48%, transparent 72%);
+            pointer-events: none;
+        }
+
+        .vsig-close {
+            position: absolute;
+            top: .9rem;
+            right: .9rem;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 0, 0, .08);
+            background: rgba(255, 255, 255, .65);
+            color: #1D1D1F;
+            font-size: 1.2rem;
+            line-height: 1;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: transform .25s var(--spring), background .2s;
+        }
+
+        .vsig-close:hover {
+            background: rgba(255, 255, 255, .92);
+            transform: scale(1.06);
+        }
+
+        .vsig-close:active {
+            transform: scale(.92);
+        }
+
+        .vsig-kicker {
+            position: relative;
+            display: inline-block;
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: #007AFF;
+            background: rgba(0, 122, 255, .1);
+            border: 1px solid rgba(0, 122, 255, .18);
+            padding: .3rem .8rem;
+            border-radius: 99px;
+            margin-bottom: 1.1rem;
+        }
+
+        .vsig-sub {
+            position: relative;
+            margin: 0 0 .3rem;
+            font-size: .7rem;
+            font-weight: 600;
+            letter-spacing: .2em;
+            color: #6E6E73;
+        }
+
+        .vsig-name {
+            position: relative;
+            margin: 0;
+            font-size: clamp(1.35rem, 4.8vw, 1.75rem);
+            font-weight: 800;
+            letter-spacing: -.025em;
+            line-height: 1.18;
+        }
+
+        .vsig-role {
+            position: relative;
+            margin: .35rem 0 0;
+            font-size: .9rem;
+            font-weight: 500;
+            color: #515154;
+        }
+
+        .vsig-divider {
+            position: relative;
+            height: 1px;
+            margin: 1.2rem auto;
+            width: 82%;
+            background: linear-gradient(90deg, transparent, rgba(0, 122, 255, .28), transparent);
+        }
+
+        .vsig-meta {
+            position: relative;
+            display: grid;
+            gap: .4rem;
+            font-size: .84rem;
+            color: #3A3A3C;
+        }
+
+        .vsig-meta strong {
+            font-weight: 650;
+            color: #1D1D1F;
+        }
+
+        .vsig-id {
+            display: inline-block;
+            margin-top: .15rem;
+            padding: .25rem .7rem;
+            border-radius: 99px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: .78rem;
+            font-weight: 600;
+            letter-spacing: .06em;
+            color: #0051B3;
+            background: rgba(90, 200, 250, .18);
+            border: 1px solid rgba(0, 122, 255, .2);
+        }
+
+        .vsig-copy {
+            position: relative;
+            margin: 1.15rem 0 .35rem;
+            font-size: .74rem;
+            font-weight: 600;
+            letter-spacing: .12em;
+            color: #6E6E73;
+        }
+
+        .vsig-quote {
+            position: relative;
+            margin: 0;
+            font-size: .88rem;
+            font-style: italic;
+            color: #48484A;
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) .vsig-card {
+                background: linear-gradient(155deg, rgba(28, 32, 42, .82), rgba(16, 36, 62, .74));
+                border-color: rgba(130, 200, 255, .24);
+                box-shadow:
+                    inset 0 1px 0 rgba(255, 255, 255, .18),
+                    inset 0 -1px 0 rgba(90, 200, 250, .18),
+                    0 28px 72px rgba(0, 0, 0, .65),
+                    0 0 46px rgba(61, 155, 255, .22);
+                color: #F5F5F7;
+            }
+
+            :root:not([data-theme="light"]) .vsig-close {
+                background: rgba(255, 255, 255, .12);
+                border-color: rgba(255, 255, 255, .18);
+                color: #F5F5F7;
+            }
+
+            :root:not([data-theme="light"]) .vsig-close:hover {
+                background: rgba(255, 255, 255, .22);
+            }
+
+            :root:not([data-theme="light"]) .vsig-kicker {
+                color: #5AC8FA;
+                background: rgba(90, 200, 250, .14);
+                border-color: rgba(90, 200, 250, .28);
+            }
+
+            :root:not([data-theme="light"]) .vsig-sub,
+            :root:not([data-theme="light"]) .vsig-copy {
+                color: #A1A1A6;
+            }
+
+            :root:not([data-theme="light"]) .vsig-name {
+                background: linear-gradient(125deg, #FFFFFF 15%, #5AC8FA 70%, #3D9BFF 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+            }
+
+            :root:not([data-theme="light"]) .vsig-s1 {
+                stop-color: #FFFFFF;
+            }
+
+            :root:not([data-theme="light"]) .vsig-s2 {
+                stop-color: #5AC8FA;
+            }
+
+            :root:not([data-theme="light"]) .vsig-s3 {
+                stop-color: #3D9BFF;
+            }
+
+                :root:not([data-theme="light"]) .vsig-role,
+                :root:not([data-theme="light"]) .vsig-meta,
+                :root:not([data-theme="light"]) .vsig-quote {
+                    color: #D1D1D6;
+                }
+
+                :root:not([data-theme="light"]) .vsig-meta strong {
+                    color: #FFFFFF;
+                }
+
+                :root:not([data-theme="light"]) .vsig-id {
+                    color: #8DE4F5;
+                    background: rgba(90, 200, 250, .16);
+                    border-color: rgba(90, 200, 250, .3);
+                }
+            }
+
+            :root[data-theme="dark"] .vsig-card {
+                background: linear-gradient(155deg, rgba(28, 32, 42, .82), rgba(16, 36, 62, .74));
+                border-color: rgba(130, 200, 255, .24);
+                box-shadow:
+                    inset 0 1px 0 rgba(255, 255, 255, .18),
+                    inset 0 -1px 0 rgba(90, 200, 250, .18),
+                    0 28px 72px rgba(0, 0, 0, .65),
+                    0 0 46px rgba(61, 155, 255, .22);
+                color: #F5F5F7;
+            }
+
+            :root[data-theme="dark"] .vsig-close {
+                background: rgba(255, 255, 255, .12);
+                border-color: rgba(255, 255, 255, .18);
+                color: #F5F5F7;
+            }
+
+            :root[data-theme="dark"] .vsig-close:hover {
+                background: rgba(255, 255, 255, .22);
+            }
+
+            :root[data-theme="dark"] .vsig-kicker {
+                color: #5AC8FA;
+                background: rgba(90, 200, 250, .14);
+                border-color: rgba(90, 200, 250, .28);
+            }
+
+            :root[data-theme="dark"] .vsig-sub,
+            :root[data-theme="dark"] .vsig-copy {
+                color: #A1A1A6;
+            }
+
+        :root[data-theme="dark"] .vsig-name {
+            background: linear-gradient(125deg, #FFFFFF 15%, #5AC8FA 70%, #3D9BFF 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        :root[data-theme="dark"] .vsig-s1 {
+            stop-color: #FFFFFF;
+        }
+
+        :root[data-theme="dark"] .vsig-s2 {
+            stop-color: #5AC8FA;
+        }
+
+        :root[data-theme="dark"] .vsig-s3 {
+            stop-color: #3D9BFF;
+        }
+
+                :root[data-theme="dark"] .vsig-role,
+                :root[data-theme="dark"] .vsig-meta,
+                :root[data-theme="dark"] .vsig-quote {
+                    color: #D1D1D6;
+                }
+
+                :root[data-theme="dark"] .vsig-meta strong {
+                    color: #FFFFFF;
+                }
+
+                :root[data-theme="dark"] .vsig-id {
+                    color: #8DE4F5;
+                    background: rgba(90, 200, 250, .16);
+                    border-color: rgba(90, 200, 250, .3);
+                }
+
+                /* GitHub Interactive Element inside V-SIGNATURE */
+                .vsig-gh-wrap {
+                    position: relative;
+                    display: flex;
+                    justify-content: center;
+                    margin-top: 1.05rem;
+                }
+
+                .vsig-gh {
+                    position: relative;
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 50%;
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: #1D1D1F;
+                    background: rgba(255, 255, 255, .64);
+                    -webkit-backdrop-filter: blur(14px) saturate(160%);
+                    backdrop-filter: blur(14px) saturate(160%);
+                    border: 1px solid rgba(0, 122, 255, .2);
+                    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 4px 12px rgba(0, 80, 180, .1);
+                    text-decoration: none;
+                    transition: transform .22s var(--ease), box-shadow .22s var(--ease), background .22s var(--ease), border-color .22s var(--ease), color .22s var(--ease);
+                }
+
+                .vsig-gh svg {
+                    width: 18px;
+                    height: 18px;
+                    fill: currentColor;
+                    transition: filter .22s var(--ease);
+                }
+
+                .vsig-tip {
+                    position: absolute;
+                    left: 50%;
+                    bottom: calc(100% + 9px);
+                    transform: translate(-50%, 6px);
+                    padding: .32rem .72rem;
+                    border-radius: 99px;
+                    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+                    font-size: .72rem;
+                    font-weight: 600;
+                    letter-spacing: .01em;
+                    white-space: nowrap;
+                    color: #1D1D1F;
+                    background: rgba(255, 255, 255, .86);
+                    -webkit-backdrop-filter: blur(14px);
+                    backdrop-filter: blur(14px);
+                    border: 1px solid rgba(0, 122, 255, .22);
+                    box-shadow: 0 8px 20px rgba(0, 80, 180, .14);
+                    opacity: 0;
+                    pointer-events: none;
+                    transition: opacity .2s var(--ease), transform .22s var(--ease);
+                }
+
+                @media(hover:hover) and (pointer:fine) {
+                    .vsig-gh:hover {
+                        transform: scale(1.06);
+                        background: rgba(255, 255, 255, .88);
+                        border-color: rgba(90, 200, 250, .55);
+                        color: #0051B3;
+                        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 0 18px rgba(90, 200, 250, .42), 0 6px 16px rgba(0, 122, 255, .18);
+                    }
+
+                    .vsig-gh:hover svg {
+                        filter: brightness(1.12);
+                    }
+
+                    .vsig-gh:hover+.vsig-tip {
+                        opacity: 1;
+                        transform: translate(-50%, 0);
+                    }
+                }
+
+                .vsig-gh.armed {
+                    transform: scale(1.06);
+                    background: rgba(255, 255, 255, .88);
+                    border-color: rgba(90, 200, 250, .55);
+                    color: #0051B3;
+                    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), 0 0 18px rgba(90, 200, 250, .42), 0 6px 16px rgba(0, 122, 255, .18);
+                }
+
+                .vsig-gh.armed+.vsig-tip,
+                .vsig-gh:focus-visible+.vsig-tip {
+                    opacity: 1;
+                    transform: translate(-50%, 0);
+                }
+
+                .vsig-gh:active {
+                    transform: scale(.96);
+                }
+
+                .vsig-gh:focus-visible {
+                    outline: 3px solid color-mix(in srgb, var(--blue) 55%, transparent);
+                    outline-offset: 3px;
+                    border-radius: 50%;
+                }
+
+                @media(prefers-color-scheme:dark) {
+                    :root:not([data-theme="light"]) .vsig-gh {
+                        color: #F5F5F7;
+                        background: rgba(255, 255, 255, .1);
+                        border-color: rgba(90, 200, 250, .28);
+                        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 4px 14px rgba(0, 0, 0, .35);
+                    }
+
+                    :root:not([data-theme="light"]) .vsig-gh:hover,
+                    :root:not([data-theme="light"]) .vsig-gh.armed {
+                        color: #8DE4F5;
+                        background: rgba(90, 200, 250, .18);
+                        border-color: rgba(90, 200, 250, .55);
+                        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 0 20px rgba(90, 200, 250, .35);
+                    }
+
+                    :root:not([data-theme="light"]) .vsig-tip {
+                        color: #F5F5F7;
+                        background: rgba(24, 28, 38, .92);
+                        border-color: rgba(90, 200, 250, .32);
+                    }
+                }
+
+                :root[data-theme="dark"] .vsig-gh {
+                    color: #F5F5F7;
+                    background: rgba(255, 255, 255, .1);
+                    border-color: rgba(90, 200, 250, .28);
+                    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 4px 14px rgba(0, 0, 0, .35);
+                }
+
+                :root[data-theme="dark"] .vsig-gh:hover,
+                :root[data-theme="dark"] .vsig-gh.armed {
+                    color: #8DE4F5;
+                    background: rgba(90, 200, 250, .18);
+                    border-color: rgba(90, 200, 250, .55);
+                    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 0 20px rgba(90, 200, 250, .35);
+                }
+
+                :root[data-theme="dark"] .vsig-tip {
+                    color: #F5F5F7;
+                    background: rgba(24, 28, 38, .92);
+                    border-color: rgba(90, 200, 250, .32);
+                }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            .vsig-backdrop,
+            .vsig-card,
+            .vsig-close,
+            .vsig-gh,
+            .vsig-gh svg,
+            .vsig-tip {
+                transition: none !important;
+            }
+        }
+
+        /* ===== Signature Animation (handwriting) ===== */
+        .vsig-card {
+            --sig-a: #0A2540;
+            --sig-b: #007AFF;
+            --sig-c: #32ADE6;
+            --sig-fill: 2.7s;
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) .vsig-card {
+                --sig-a: #FFFFFF;
+                --sig-b: #5AC8FA;
+                --sig-c: #3D9BFF;
+            }
+        }
+
+        :root[data-theme="dark"] .vsig-card {
+            --sig-a: #FFFFFF;
+            --sig-b: #5AC8FA;
+            --sig-c: #3D9BFF;
+        }
+
+        .vsig-backdrop .vsig-card .vsig-name.vsig-name--sign {
+            background: none;
+            -webkit-text-fill-color: initial;
+            color: inherit;
+            line-height: 0;
+        }
+
+        .vsig-sr {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .vsig-sign {
+            position: relative;
+            display: block;
+            width: 100%;
+            max-width: 360px;
+            height: auto;
+            margin: .15rem auto 0;
+            overflow: visible;
+            filter: drop-shadow(0 3px 10px rgba(0, 122, 255, .22));
+        }
+
+        .vs-g {
+            fill: url(#vsGrad);
+            fill-opacity: 1;
+            stroke: url(#vsGrad);
+            stroke-width: 16;
+            stroke-linejoin: round;
+            stroke-linecap: round;
+            stroke-opacity: 0;
+        }
+
+        .vs-swash {
+            fill: none;
+            stroke: url(#vsGrad);
+            stroke-width: 13;
+            stroke-linecap: round;
+            opacity: .8;
+        }
+
+        .vsig-card.is-signing .vs-g {
+            stroke-dasharray: 1 1;
+            animation:
+                vsDraw var(--t) cubic-bezier(.45, .05, .3, 1) var(--d) both,
+                vsStrokeOut .9s ease var(--sig-fill) both,
+                vsFill .9s ease var(--sig-fill) both;
+        }
+
+        .vsig-card.is-signing .vs-swash {
+            stroke-dasharray: 1 1;
+            animation: vsDraw .85s cubic-bezier(.45, .05, .3, 1) 2.35s both;
+        }
+
+        @keyframes vsDraw {
+            from { stroke-dashoffset: 1; }
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes vsStrokeOut {
+            0%, 40% { stroke-opacity: 1; }
+            100% { stroke-opacity: 0; }
+        }
+
+        @keyframes vsFill {
+            from { fill-opacity: 0; }
+            to { fill-opacity: 1; }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .vsig-card.is-signing .vs-g,
+            .vsig-card.is-signing .vs-swash {
+                animation: none !important;
+                stroke-dasharray: none;
+            }
+        }
     </style>
 </head>
 
@@ -2293,6 +2880,7 @@
     <main id="app"></main>
 
     <footer>
+        <p class="ft-title" id="v-sig-trigger">BÌNH TĨNH VƯỢT VŨ MÔN</p>
         <p class="credit">Dự án KHKT thực hiện bởi <b>Trần Lê Hạnh Châu</b></p>
         <p>Website hỗ trợ giảm căng thẳng học đường (khuyến nghị 10–15 phút/ngày), không thay thế tư vấn y tế chuyên
             sâu.</p>
@@ -2309,6 +2897,11 @@
             musicVideoUrl: "https://www.youtube.com/watch?v=9dCppZ65x8E",
             dailyLimitMin: 15
         };
+
+
+
+
+
 
         const GOOGLE_FORMS = {
             quiz: {
@@ -3882,6 +4475,111 @@
                     if (b && !b.contains(e.relatedTarget)) b.style.translate = "";
                 });
             }
+        })();
+    </script>
+    <div class="vsig-backdrop" id="v-sig-modal" role="dialog" aria-modal="true" aria-labelledby="v-sig-name"
+        aria-hidden="true">
+        <div class="vsig-card">
+            <button class="vsig-close" id="v-sig-close" type="button" aria-label="Đóng">×</button>
+            <span class="vsig-kicker">DIGITAL SIGNATURE</span>
+            <p class="vsig-sub">A CREATION BY</p>
+            <h2 class="vsig-name" id="v-sig-name">NGUYỄN LÊ KIẾN VĂN</h2>
+            <h2 class="vsig-name vsig-name--sign" id="v-sig-name"><span class="vsig-sr">NGUYỄN LÊ KIẾN VĂN</span>
+<svg class="vsig-sign" viewBox="30 -1000 10000 1290" aria-hidden="true" focusable="false">
+<defs><linearGradient id="vsGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="10000" y2="0"><stop offset="0" style="stop-color:var(--sig-a)"/><stop offset=".6" style="stop-color:var(--sig-b)"/><stop offset="1" style="stop-color:var(--sig-c)"/></linearGradient></defs>
+<path class="vs-g" pathLength="1" style="--d:0.45s;--t:0.62s" d="M53 87Q67 38 86 -22Q104 -81 129 -162Q154 -243 188 -354Q221 -465 265 -617Q266 -621 269 -633Q272 -645 272 -657Q272 -665 269 -670Q266 -674 258 -674Q236 -674 216 -656Q196 -639 180 -612Q165 -586 156 -558Q147 -529 147 -506Q147 -484 155 -463Q115 -463 98 -481Q82 -499 82 -526Q82 -560 103 -594Q124 -628 156 -656Q188 -685 223 -702Q258 -720 287 -720Q320 -720 342 -694Q363 -669 376 -625Q390 -581 400 -525Q409 -469 417 -407Q427 -338 434 -290Q441 -241 446 -208Q451 -174 455 -149Q459 -124 463 -100Q473 -147 486 -202Q499 -258 513 -316Q527 -375 542 -430Q556 -486 570 -534Q584 -582 596 -617Q608 -652 617 -669Q625 -684 644 -702Q663 -721 692 -721Q675 -675 654 -608Q632 -542 610 -464Q588 -387 568 -306Q547 -226 530 -151Q514 -76 504 -14Q495 48 495 87Q460 87 438 70Q416 52 405 3Q401 -17 393 -59Q385 -101 376 -156Q366 -211 356 -271Q346 -331 336 -389Q327 -447 319 -494Q311 -540 306 -567Q260 -400 228 -284Q195 -168 171 -96Q147 -23 128 17Q110 57 92 72Q74 87 53 87Z"/>
+<path class="vs-g" pathLength="1" style="--d:0.57s;--t:0.60s" d="M879 87Q824 87 779 58Q734 28 707 -28Q680 -84 680 -163Q680 -240 704 -319Q728 -398 770 -470Q811 -541 865 -598Q919 -654 978 -686Q1038 -719 1098 -719Q1140 -719 1165 -702Q1190 -686 1201 -660Q1212 -633 1212 -603Q1212 -568 1200 -534Q1187 -499 1166 -476Q1145 -453 1120 -453Q1109 -453 1100 -460Q1090 -466 1082 -483Q1096 -493 1114 -518Q1133 -544 1147 -575Q1161 -606 1161 -631Q1161 -652 1148 -666Q1135 -680 1105 -680Q1060 -680 1013 -646Q966 -612 923 -556Q880 -499 845 -429Q810 -359 790 -286Q770 -214 770 -149Q770 -58 809 -7Q848 44 904 44Q944 44 979 17Q1014 -10 1040 -54Q1067 -97 1083 -148Q1099 -199 1103 -247Q1074 -253 1049 -256Q1024 -258 998 -258Q983 -258 968 -258Q952 -257 934 -257Q942 -290 961 -304Q980 -319 1009 -319Q1039 -319 1070 -310Q1100 -300 1130 -289Q1161 -278 1188 -272L1179 -240Q1161 -187 1150 -150Q1138 -113 1132 -86Q1125 -60 1123 -39Q1121 -18 1121 2Q1121 22 1122 43Q1123 64 1124 91Q1099 86 1085 74Q1071 62 1066 45Q1061 28 1061 11Q1061 4 1062 -3Q1062 -10 1064 -18Q1029 28 983 58Q937 87 879 87Z"/>
+<path class="vs-g" pathLength="1" style="--d:0.67s;--t:0.64s" d="M1797 99Q1760 99 1735 66Q1710 34 1710 -11Q1710 -21 1711 -38Q1712 -55 1714 -76Q1678 -4 1626 42Q1573 88 1500 88Q1434 88 1398 48Q1363 8 1363 -59Q1363 -101 1375 -154Q1387 -206 1406 -263Q1424 -320 1442 -378Q1460 -436 1472 -491Q1484 -546 1484 -593Q1484 -683 1430 -683Q1403 -683 1384 -666Q1364 -648 1352 -622Q1339 -596 1332 -569Q1326 -542 1326 -522Q1326 -507 1330 -491Q1333 -475 1337 -463Q1293 -463 1274 -484Q1255 -506 1255 -537Q1255 -568 1270 -600Q1285 -632 1312 -659Q1340 -686 1376 -702Q1412 -719 1454 -719Q1512 -719 1538 -685Q1565 -651 1565 -593Q1565 -556 1556 -511Q1547 -466 1533 -418Q1519 -370 1504 -324Q1480 -245 1463 -182Q1446 -120 1446 -72Q1446 -26 1465 6Q1484 38 1529 38Q1570 38 1604 12Q1638 -13 1664 -54Q1690 -95 1708 -141Q1726 -187 1735 -226Q1749 -285 1766 -352Q1783 -420 1802 -485Q1820 -550 1839 -603Q1858 -656 1876 -688Q1894 -719 1912 -719Q1921 -719 1938 -710Q1954 -700 1971 -683Q1962 -676 1945 -640Q1928 -605 1907 -550Q1886 -494 1865 -427Q1844 -360 1826 -290Q1808 -220 1797 -156Q1786 -92 1786 -43Q1786 21 1806 42Q1827 64 1876 64Q1862 81 1839 90Q1816 99 1797 99Z"/>
+<path class="vs-g" pathLength="1" style="--d:0.80s;--t:0.63s" d="M2235 187Q2176 187 2134 162Q2093 137 2093 90Q2093 60 2111 37Q2129 14 2164 5Q2159 28 2156 42Q2154 56 2154 69Q2154 109 2176 132Q2198 155 2244 155Q2280 155 2308 141Q2336 127 2358 102Q2379 77 2394 46Q2410 16 2422 -18Q2433 -51 2440 -82Q2453 -136 2462 -195Q2472 -254 2485 -300Q2445 -233 2394 -190Q2342 -147 2273 -147Q2209 -147 2182 -183Q2155 -219 2155 -272Q2155 -310 2165 -354Q2175 -398 2188 -444Q2201 -490 2210 -532Q2220 -575 2220 -609Q2220 -639 2208 -661Q2197 -683 2165 -683Q2138 -683 2118 -666Q2099 -650 2086 -624Q2073 -599 2066 -570Q2060 -542 2060 -516Q2060 -501 2062 -490Q2065 -478 2071 -463Q2026 -463 2008 -484Q1989 -506 1989 -537Q1989 -567 2004 -600Q2019 -632 2046 -659Q2073 -686 2110 -703Q2146 -720 2187 -720Q2227 -720 2252 -705Q2276 -690 2288 -666Q2300 -641 2300 -613Q2300 -589 2292 -554Q2283 -520 2270 -471Q2256 -422 2246 -376Q2235 -331 2235 -291Q2235 -249 2251 -222Q2267 -196 2305 -196Q2340 -196 2370 -216Q2401 -237 2428 -272Q2455 -306 2477 -350Q2499 -393 2515 -439Q2528 -483 2542 -532Q2556 -580 2572 -623Q2587 -666 2604 -693Q2621 -720 2639 -720Q2650 -720 2668 -710Q2687 -701 2703 -684Q2682 -651 2666 -621Q2651 -591 2638 -556Q2624 -521 2610 -474Q2596 -426 2579 -358Q2562 -290 2538 -193Q2525 -142 2509 -88Q2493 -34 2470 15Q2448 64 2416 103Q2384 142 2340 164Q2295 187 2235 187Z"/>
+<path class="vs-g" pathLength="1" style="--d:0.93s;--t:0.59s" d="M2851 87Q2788 87 2742 62Q2695 36 2670 -6Q2644 -48 2644 -99Q2644 -144 2664 -187Q2683 -230 2718 -266Q2753 -302 2800 -326Q2846 -350 2901 -357Q2864 -389 2846 -429Q2827 -469 2827 -511Q2827 -564 2854 -612Q2881 -659 2930 -689Q2978 -719 3041 -719Q3100 -719 3132 -690Q3163 -661 3163 -606Q3163 -568 3150 -532Q3136 -497 3116 -475Q3097 -453 3079 -453Q3066 -453 3054 -464Q3043 -476 3035 -491Q3071 -522 3096 -556Q3122 -590 3122 -627Q3122 -657 3102 -673Q3083 -689 3050 -689Q3005 -689 2974 -662Q2942 -634 2926 -590Q2911 -547 2911 -499Q2911 -458 2925 -415Q2939 -372 2979 -341Q2909 -330 2857 -291Q2805 -252 2776 -200Q2748 -148 2748 -97Q2748 -66 2760 -32Q2773 1 2802 24Q2830 46 2878 46Q2932 46 2985 16Q3038 -15 3082 -64Q3126 -114 3153 -171L3176 -156Q3139 -87 3090 -32Q3041 23 2981 55Q2921 87 2851 87ZM3125 -758Q3085 -758 3061 -774Q3037 -790 3026 -812Q3016 -833 3016 -852Q3016 -870 3023 -882Q3030 -894 3043 -901Q3047 -870 3066 -844Q3086 -817 3127 -817Q3164 -817 3186 -834Q3208 -852 3220 -870Q3227 -863 3230 -854Q3232 -845 3232 -838Q3232 -804 3200 -781Q3167 -758 3125 -758ZM3225 -891Q3197 -891 3168 -903Q3138 -915 3108 -926Q3079 -938 3051 -938Q3036 -938 3021 -936Q3006 -933 2990 -925Q3005 -954 3028 -968Q3050 -981 3079 -981Q3107 -981 3136 -969Q3166 -957 3196 -945Q3227 -933 3258 -933Q3283 -933 3308 -942Q3293 -916 3273 -904Q3253 -891 3225 -891Z"/>
+<path class="vs-g" pathLength="1" style="--d:1.02s;--t:0.62s" d="M3226 87Q3240 38 3258 -22Q3277 -81 3302 -162Q3327 -243 3360 -354Q3394 -465 3438 -617Q3439 -621 3442 -633Q3445 -645 3445 -657Q3445 -665 3442 -670Q3439 -674 3431 -674Q3409 -674 3389 -656Q3369 -639 3354 -612Q3338 -586 3329 -558Q3320 -529 3320 -506Q3320 -484 3328 -463Q3288 -463 3272 -481Q3255 -499 3255 -526Q3255 -560 3276 -594Q3297 -628 3329 -656Q3361 -685 3396 -702Q3431 -720 3460 -720Q3493 -720 3514 -694Q3536 -669 3550 -625Q3563 -581 3572 -525Q3582 -469 3590 -407Q3600 -338 3607 -290Q3614 -241 3619 -208Q3624 -174 3628 -149Q3632 -124 3636 -100Q3646 -147 3659 -202Q3672 -258 3686 -316Q3700 -375 3714 -430Q3729 -486 3743 -534Q3757 -582 3769 -617Q3781 -652 3790 -669Q3798 -684 3817 -702Q3836 -721 3865 -721Q3848 -675 3826 -608Q3805 -542 3783 -464Q3761 -387 3740 -306Q3720 -226 3704 -151Q3687 -76 3678 -14Q3668 48 3668 87Q3633 87 3611 70Q3589 52 3578 3Q3574 -17 3566 -59Q3558 -101 3548 -156Q3539 -211 3529 -271Q3519 -331 3510 -389Q3500 -447 3492 -494Q3484 -540 3479 -567Q3433 -400 3400 -284Q3368 -168 3344 -96Q3320 -23 3302 17Q3283 57 3265 72Q3247 87 3226 87Z"/>
+<path class="vs-g" pathLength="1" style="--d:1.19s;--t:0.60s" d="M4518 87Q4482 87 4436 72Q4391 57 4344 36Q4296 15 4250 -5Q4225 23 4197 38Q4169 53 4136 53Q4102 53 4078 38Q4053 22 4040 0Q4028 -21 4028 -38Q4028 -57 4046 -72Q4063 -86 4107 -86Q4133 -86 4166 -80Q4198 -75 4232 -66Q4255 -106 4275 -161Q4295 -216 4314 -276Q4333 -337 4353 -396Q4304 -412 4277 -442Q4250 -472 4250 -504Q4250 -524 4260 -543Q4269 -562 4286 -575Q4303 -588 4327 -588Q4316 -574 4312 -554Q4309 -535 4309 -522Q4309 -487 4324 -464Q4340 -440 4363 -426Q4382 -484 4404 -537Q4425 -590 4452 -631Q4478 -672 4510 -696Q4542 -720 4582 -720Q4604 -720 4628 -710Q4653 -701 4670 -678Q4688 -656 4688 -614Q4688 -580 4674 -541Q4659 -502 4629 -466Q4599 -431 4552 -408Q4504 -384 4438 -383Q4436 -383 4434 -383Q4431 -383 4425 -383Q4406 -324 4384 -264Q4363 -203 4338 -148Q4314 -93 4286 -51Q4327 -39 4374 -24Q4422 -10 4468 0Q4515 9 4551 9Q4574 9 4594 4Q4613 -1 4633 -11Q4615 41 4586 64Q4558 87 4518 87ZM4128 19Q4153 19 4170 7Q4187 -5 4203 -23Q4172 -35 4144 -43Q4117 -51 4095 -51Q4076 -51 4068 -44Q4060 -38 4060 -28Q4060 -12 4080 4Q4100 19 4128 19ZM4435 -411Q4479 -413 4514 -438Q4549 -463 4574 -500Q4598 -536 4610 -574Q4623 -611 4623 -639Q4623 -666 4613 -676Q4603 -686 4589 -686Q4560 -686 4534 -648Q4507 -610 4483 -548Q4459 -485 4435 -411Z"/>
+<path class="vs-g" pathLength="1" style="--d:1.30s;--t:0.59s" d="M4884 87Q4821 87 4774 62Q4728 36 4702 -6Q4677 -48 4677 -99Q4677 -144 4696 -187Q4716 -230 4751 -266Q4786 -302 4832 -326Q4879 -350 4934 -357Q4897 -389 4878 -429Q4860 -469 4860 -511Q4860 -564 4887 -612Q4914 -659 4962 -689Q5011 -719 5074 -719Q5133 -719 5164 -690Q5196 -661 5196 -606Q5196 -568 5182 -532Q5169 -497 5150 -475Q5130 -453 5112 -453Q5099 -453 5088 -464Q5076 -476 5068 -491Q5104 -522 5130 -556Q5155 -590 5155 -627Q5155 -657 5136 -673Q5116 -689 5083 -689Q5038 -689 5006 -662Q4975 -634 4960 -590Q4944 -547 4944 -499Q4944 -458 4958 -415Q4972 -372 5012 -341Q4942 -330 4890 -291Q4838 -252 4810 -200Q4781 -148 4781 -97Q4781 -66 4794 -32Q4806 1 4834 24Q4863 46 4911 46Q4965 46 5018 16Q5071 -15 5115 -64Q5159 -114 5186 -171L5209 -156Q5172 -87 5123 -32Q5074 23 5014 55Q4954 87 4884 87ZM5221 -744Q5206 -772 5188 -791Q5171 -810 5149 -830Q5120 -820 5096 -807Q5071 -794 5046 -776Q5040 -781 5037 -789Q5034 -797 5034 -801Q5034 -816 5048 -831Q5061 -846 5081 -859Q5101 -872 5120 -880Q5139 -888 5150 -888Q5162 -888 5178 -878Q5194 -867 5209 -850Q5224 -833 5234 -814Q5243 -796 5243 -780Q5243 -770 5238 -760Q5234 -750 5221 -744Z"/>
+<path class="vs-g" pathLength="1" style="--d:1.44s;--t:0.61s" d="M5992 87Q5969 87 5939 62Q5909 37 5875 -4Q5841 -45 5808 -94Q5776 -143 5748 -192Q5719 -241 5699 -280L5606 20Q5599 44 5582 54Q5564 64 5544 66Q5524 69 5505 69Q5518 39 5532 4Q5546 -32 5564 -82Q5581 -133 5606 -204Q5630 -276 5665 -378Q5700 -479 5749 -617Q5751 -624 5756 -638Q5761 -651 5761 -662Q5761 -672 5756 -678Q5752 -683 5740 -683Q5716 -683 5694 -664Q5673 -645 5656 -616Q5639 -588 5629 -558Q5619 -528 5619 -505Q5619 -484 5627 -463Q5588 -463 5571 -481Q5554 -499 5554 -526Q5554 -560 5575 -594Q5596 -628 5628 -656Q5660 -685 5696 -702Q5732 -720 5762 -720Q5793 -720 5803 -702Q5813 -685 5813 -665Q5813 -654 5811 -644Q5809 -634 5806 -624L5729 -373Q5741 -385 5758 -398Q5775 -411 5804 -433Q5856 -474 5908 -522Q5959 -570 6004 -622Q6049 -673 6081 -722Q6091 -713 6094 -697Q6097 -681 6097 -671Q6097 -640 6072 -604Q6046 -567 6005 -528Q5964 -489 5915 -450Q5866 -412 5818 -379Q5769 -346 5730 -321Q5761 -271 5790 -226Q5820 -182 5855 -139Q5890 -96 5938 -50Q5985 -4 6051 48Q6043 64 6026 76Q6009 87 5992 87Z"/>
+<path class="vs-g" pathLength="1" style="--d:1.55s;--t:0.58s" d="M6062 88Q6066 47 6090 28Q6113 10 6150 4Q6188 -1 6231 -1Q6249 -40 6266 -94Q6283 -149 6299 -211Q6315 -273 6330 -338Q6345 -403 6358 -464Q6372 -524 6384 -573Q6396 -622 6407 -653Q6355 -652 6316 -650Q6278 -647 6244 -642Q6211 -637 6174 -630Q6183 -676 6234 -698Q6285 -719 6389 -719Q6441 -719 6496 -715Q6552 -711 6598 -706Q6644 -701 6670 -697Q6639 -668 6610 -661Q6582 -654 6560 -654Q6528 -654 6502 -654Q6476 -654 6452 -653Q6446 -624 6438 -576Q6429 -529 6418 -472Q6408 -416 6398 -358Q6387 -300 6376 -249Q6366 -198 6357 -163Q6343 -107 6324 -64Q6306 -21 6281 0Q6334 4 6390 10Q6445 17 6504 19Q6468 53 6434 62Q6399 70 6376 70Q6319 70 6276 70Q6234 71 6200 72Q6165 74 6132 78Q6100 82 6062 88Z"/>
+<path class="vs-g" pathLength="1" style="--d:1.64s;--t:0.59s" d="M6774 87Q6711 87 6664 62Q6618 36 6592 -6Q6567 -48 6567 -99Q6567 -144 6586 -187Q6606 -230 6641 -266Q6676 -302 6722 -326Q6769 -350 6824 -357Q6787 -389 6768 -429Q6750 -469 6750 -511Q6750 -564 6777 -612Q6804 -659 6852 -689Q6901 -719 6964 -719Q7023 -719 7054 -690Q7086 -661 7086 -606Q7086 -568 7072 -532Q7059 -497 7040 -475Q7020 -453 7002 -453Q6989 -453 6978 -464Q6966 -476 6958 -491Q6994 -522 7020 -556Q7045 -590 7045 -627Q7045 -657 7026 -673Q7006 -689 6973 -689Q6928 -689 6896 -662Q6865 -634 6850 -590Q6834 -547 6834 -499Q6834 -458 6848 -415Q6862 -372 6902 -341Q6832 -330 6780 -291Q6728 -252 6700 -200Q6671 -148 6671 -97Q6671 -66 6684 -32Q6696 1 6724 24Q6753 46 6801 46Q6855 46 6908 16Q6961 -15 7005 -64Q7049 -114 7076 -171L7099 -156Q7062 -87 7013 -32Q6964 23 6904 55Q6844 87 6774 87ZM7155 -841Q7143 -846 7138 -854Q7132 -863 7132 -873Q7132 -882 7141 -898Q7150 -915 7164 -932Q7178 -949 7194 -960Q7210 -972 7224 -972Q7234 -972 7242 -965Q7249 -958 7251 -938Q7237 -927 7220 -910Q7202 -893 7185 -874Q7168 -856 7155 -841ZM7111 -744Q7096 -772 7078 -791Q7061 -810 7039 -830Q7010 -820 6986 -807Q6961 -794 6936 -776Q6930 -781 6927 -789Q6924 -797 6924 -801Q6924 -816 6938 -831Q6951 -846 6971 -859Q6991 -872 7010 -880Q7029 -888 7040 -888Q7052 -888 7068 -878Q7084 -867 7099 -850Q7114 -833 7124 -814Q7133 -796 7133 -780Q7133 -770 7128 -760Q7124 -750 7111 -744Z"/>
+<path class="vs-g" pathLength="1" style="--d:1.73s;--t:0.62s" d="M7149 87Q7163 38 7182 -22Q7200 -81 7225 -162Q7250 -243 7284 -354Q7317 -465 7361 -617Q7362 -621 7365 -633Q7368 -645 7368 -657Q7368 -665 7365 -670Q7362 -674 7354 -674Q7332 -674 7312 -656Q7292 -639 7276 -612Q7261 -586 7252 -558Q7243 -529 7243 -506Q7243 -484 7251 -463Q7211 -463 7194 -481Q7178 -499 7178 -526Q7178 -560 7199 -594Q7220 -628 7252 -656Q7284 -685 7319 -702Q7354 -720 7383 -720Q7416 -720 7438 -694Q7459 -669 7472 -625Q7486 -581 7496 -525Q7505 -469 7513 -407Q7523 -338 7530 -290Q7537 -241 7542 -208Q7547 -174 7551 -149Q7555 -124 7559 -100Q7569 -147 7582 -202Q7595 -258 7609 -316Q7623 -375 7638 -430Q7652 -486 7666 -534Q7680 -582 7692 -617Q7704 -652 7713 -669Q7721 -684 7740 -702Q7759 -721 7788 -721Q7771 -675 7750 -608Q7728 -542 7706 -464Q7684 -387 7664 -306Q7643 -226 7626 -151Q7610 -76 7600 -14Q7591 48 7591 87Q7556 87 7534 70Q7512 52 7501 3Q7497 -17 7489 -59Q7481 -101 7472 -156Q7462 -211 7452 -271Q7442 -331 7432 -389Q7423 -447 7415 -494Q7407 -540 7402 -567Q7356 -400 7324 -284Q7291 -168 7267 -96Q7243 -23 7224 17Q7206 57 7188 72Q7170 87 7149 87Z"/>
+<path class="vs-g" pathLength="1" style="--d:1.90s;--t:0.62s" d="M8251 87Q8236 87 8214 80Q8192 74 8175 56Q8158 37 8158 1Q8158 -29 8170 -74Q8183 -119 8202 -174Q8220 -230 8238 -294Q8256 -357 8268 -424Q8281 -490 8281 -557Q8281 -592 8276 -621Q8272 -650 8260 -666Q8247 -683 8220 -683Q8193 -683 8174 -668Q8156 -652 8144 -627Q8132 -602 8126 -575Q8121 -548 8121 -525Q8121 -508 8124 -493Q8128 -478 8134 -463Q8089 -463 8069 -486Q8049 -508 8049 -541Q8049 -571 8064 -602Q8079 -634 8105 -660Q8131 -687 8166 -704Q8200 -720 8239 -720Q8305 -720 8338 -671Q8372 -622 8372 -537Q8372 -481 8360 -420Q8347 -359 8328 -298Q8310 -236 8291 -179Q8272 -122 8260 -73Q8247 -24 8247 11Q8247 27 8252 37Q8257 47 8272 47Q8301 47 8338 20Q8374 -8 8414 -56Q8453 -103 8490 -163Q8527 -223 8557 -288Q8587 -354 8604 -418Q8622 -481 8622 -535Q8622 -587 8604 -614Q8587 -640 8560 -649Q8574 -677 8592 -690Q8611 -702 8626 -702Q8651 -702 8674 -670Q8696 -639 8696 -578Q8696 -524 8676 -454Q8655 -385 8620 -310Q8584 -235 8538 -164Q8493 -94 8443 -37Q8393 20 8344 54Q8295 87 8251 87Z"/>
+<path class="vs-g" pathLength="1" style="--d:2.02s;--t:0.61s" d="M8710 87Q8683 72 8676 56Q8668 40 8668 28Q8668 1 8688 -46Q8708 -92 8742 -152Q8775 -211 8817 -276Q8784 -278 8756 -279Q8729 -280 8694 -280H8671Q8684 -314 8714 -328Q8743 -341 8783 -341Q8800 -341 8818 -339Q8837 -337 8857 -335Q8907 -408 8957 -475Q9007 -542 9052 -595Q9096 -648 9129 -680Q9171 -721 9192 -721Q9205 -721 9221 -711Q9237 -701 9255 -685Q9245 -677 9230 -644Q9214 -610 9196 -559Q9179 -508 9162 -447Q9144 -386 9130 -324Q9116 -261 9108 -204Q9099 -147 9099 -103Q9099 -64 9107 -44Q9115 -24 9134 -24Q9158 -24 9192 -60Q9226 -95 9267 -173L9282 -157Q9251 -75 9202 -23Q9154 29 9100 29Q9055 29 9036 -10Q9016 -50 9016 -119Q9016 -145 9020 -177Q9023 -209 9030 -251Q8986 -258 8951 -262Q8916 -266 8885 -270Q8838 -185 8793 -94Q8748 -2 8710 87ZM9039 -295Q9053 -357 9072 -420Q9090 -482 9110 -540Q9131 -597 9150 -642Q9120 -620 9082 -574Q9043 -527 9001 -463Q8959 -399 8915 -324Q8947 -317 8978 -310Q9009 -302 9039 -295ZM9275 -758Q9235 -758 9211 -774Q9187 -790 9176 -812Q9166 -833 9166 -852Q9166 -870 9173 -882Q9180 -894 9193 -901Q9197 -870 9216 -844Q9236 -817 9277 -817Q9314 -817 9336 -834Q9358 -852 9370 -870Q9377 -863 9380 -854Q9382 -845 9382 -838Q9382 -804 9350 -781Q9317 -758 9275 -758Z"/>
+<path class="vs-g" pathLength="1" style="--d:2.13s;--t:0.62s" d="M9345 87Q9359 38 9378 -22Q9396 -81 9421 -162Q9446 -243 9480 -354Q9513 -465 9557 -617Q9558 -621 9561 -633Q9564 -645 9564 -657Q9564 -665 9561 -670Q9558 -674 9550 -674Q9528 -674 9508 -656Q9488 -639 9472 -612Q9457 -586 9448 -558Q9439 -529 9439 -506Q9439 -484 9447 -463Q9407 -463 9390 -481Q9374 -499 9374 -526Q9374 -560 9395 -594Q9416 -628 9448 -656Q9480 -685 9515 -702Q9550 -720 9579 -720Q9612 -720 9634 -694Q9655 -669 9668 -625Q9682 -581 9692 -525Q9701 -469 9709 -407Q9719 -338 9726 -290Q9733 -241 9738 -208Q9743 -174 9747 -149Q9751 -124 9755 -100Q9765 -147 9778 -202Q9791 -258 9805 -316Q9819 -375 9834 -430Q9848 -486 9862 -534Q9876 -582 9888 -617Q9900 -652 9909 -669Q9917 -684 9936 -702Q9955 -721 9984 -721Q9967 -675 9946 -608Q9924 -542 9902 -464Q9880 -387 9860 -306Q9839 -226 9822 -151Q9806 -76 9796 -14Q9787 48 9787 87Q9752 87 9730 70Q9708 52 9697 3Q9693 -17 9685 -59Q9677 -101 9668 -156Q9658 -211 9648 -271Q9638 -331 9628 -389Q9619 -447 9611 -494Q9603 -540 9598 -567Q9552 -400 9520 -284Q9487 -168 9463 -96Q9439 -23 9420 17Q9402 57 9384 72Q9366 87 9345 87Z"/>
+<path class="vs-swash" pathLength="1" d="M700 238C2600 150 4300 305 6200 218S8800 165 9400 232"/>
+</svg>
+</h2>
+            <p class="vsig-role">Developer &amp; Original Creator</p>
+            <div class="vsig-divider" aria-hidden="true"></div>
+            <div class="vsig-meta">
+                <div>Project: <strong>BÌNH TĨNH VƯỢT VŨ MÔN</strong></div>
+                <div>Developer ID: <span class="vsig-id">NLKV-2026</span></div>
+            </div>
+            <p class="vsig-copy">© 2026 — V-SIGNATURE</p>
+            <p class="vsig-quote">“Every creation leaves a signature.”</p>
+            <div class="vsig-gh-wrap">
+                <a class="vsig-gh" id="v-sig-gh" href="https://github.com/NLKV10072011" target="_blank"
+                    rel="noopener noreferrer" aria-label="Visit Nguyễn Lê Kiến Văn on GitHub">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M12 1.27a11 11 0 0 0-3.48 21.46c.55.1.73-.24.73-.53v-1.85c-3.03.66-3.67-1.45-3.67-1.45-.5-1.26-1.21-1.6-1.21-1.6-.99-.68.07-.66.07-.66 1.09.08 1.67 1.12 1.67 1.12.97 1.66 2.54 1.18 3.16.9.1-.7.38-1.18.69-1.45-2.42-.27-4.96-1.21-4.96-5.38 0-1.19.42-2.16 1.12-2.92-.11-.28-.49-1.39.11-2.89 0 0 .92-.29 3 1.12a10.4 10.4 0 0 1 5.5 0c2.08-1.41 3-1.12 3-1.12.6 1.5.22 2.61.11 2.89.7.76 1.12 1.73 1.12 2.92 0 4.18-2.55 5.1-4.98 5.37.39.34.74 1.01.74 2.04v3.02c0 .29.19.63.74.53A11 11 0 0 0 12 1.27z" />
+                    </svg>
+                </a>
+                <span class="vsig-tip" role="tooltip">github.com/NLKV10072011</span>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            const trigger = document.getElementById("v-sig-trigger");
+            const modal = document.getElementById("v-sig-modal");
+            const closeBtn = document.getElementById("v-sig-close");
+            const ghBtn = document.getElementById("v-sig-gh");
+            if (!trigger || !modal || !closeBtn) return;
+            const card = modal.querySelector(".vsig-card");
+            let clicks = 0, timer = 0, ghTouch = false;
+
+            /* Chạy lại hiệu ứng ký tên từ đầu mỗi lần mở modal */
+            function restartSignature() {
+                if (!card) return;
+                card.classList.remove("is-signing");
+                void card.offsetWidth; // ép reflow để animation khởi động lại
+                card.classList.add("is-signing");
+            }
+            function openModal() {
+                restartSignature();
+                modal.classList.add("open");
+                modal.setAttribute("aria-hidden", "false");
+                closeBtn.focus({ preventScroll: true });
+            }
+            function closeModal() {
+                modal.classList.remove("open");
+                modal.setAttribute("aria-hidden", "true");
+                if (ghBtn) ghBtn.classList.remove("armed");
+            }
+            if (ghBtn) {
+                ghBtn.addEventListener("pointerdown", e => { ghTouch = e.pointerType === "touch"; });
+                ghBtn.addEventListener("click", e => {
+                    if (ghTouch && !ghBtn.classList.contains("armed")) {
+                        e.preventDefault();
+                        ghBtn.classList.add("armed");
+                    } else {
+                        setTimeout(() => ghBtn.classList.remove("armed"), 220);
+                    }
+                });
+                modal.addEventListener("click", e => {
+                    if (!ghBtn.contains(e.target)) ghBtn.classList.remove("armed");
+                });
+            }
+            trigger.addEventListener("click", () => {
+                clearTimeout(timer);
+                clicks++;
+                if (clicks >= 5) {
+                    clicks = 0;
+                    openModal();
+                    return;
+                }
+                timer = setTimeout(() => { clicks = 0 }, 1800);
+            });
+            closeBtn.addEventListener("click", closeModal);
+            modal.addEventListener("click", e => { if (e.target === modal) closeModal() });
+            addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("open")) closeModal() });
         })();
     </script>
 </body>
